@@ -60,7 +60,7 @@ export const PORTAL_CONFIG = {
   title: 'Maucraft',
   serverAddress: 'itsmau.fyi',
   masterArt: {
-    compositePath: '/bg.jpeg',
+    compositePath: '/bg.webp',
     width: 1024,
     height: 1024,
   },

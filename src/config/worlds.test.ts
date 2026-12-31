@@ -9,11 +9,11 @@ import {
 } from './worlds';
 
 describe('worlds config', () => {
-  it('defines the portal root identity with itsmau.fyi server address and square bg.jpeg master art', () => {
+  it('defines the portal root identity with itsmau.fyi server address and square bg.webp master art', () => {
     expect(PORTAL_CONFIG.siteDomain).toBe('mc.itsmau.fyi');
     expect(PORTAL_CONFIG.title).toBe('Maucraft');
     expect(PORTAL_CONFIG.serverAddress).toBe('itsmau.fyi');
-    expect(PORTAL_CONFIG.masterArt.compositePath).toBe('/bg.jpeg');
+    expect(PORTAL_CONFIG.masterArt.compositePath).toBe('/bg.webp');
     expect(PORTAL_CONFIG.masterArt.width).toBe(1024);
     expect(PORTAL_CONFIG.masterArt.height).toBe(1024);
   });

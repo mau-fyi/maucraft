@@ -8,10 +8,41 @@ export interface ChestStationBlockProps {
   isDialogOpen: boolean;
   /** Invoked once the chest lid finishes swinging open (or immediately under reduced motion) */
   onOpenDialog: (triggerEl: HTMLButtonElement | null) => void;
-  /** Label shown above the chest block */
+  /** Optional hook invoked immediately on click to prefetch the ChestDialog chunk */
+  onBeforeOpen?: () => void;
+  /** Label shown beneath the chest block */
   label?: string;
   /** Duration to play chest.gif frames 0..16 before opening the dialog */
   openDurationMs?: number;
+}
+
+// Fetch `/chest.gif` at most once per browser session into an in-memory Blob so restarting
+// the opening animation via local Blob URLs never re-downloads 214 KB from the server.
+let cachedChestGifBlob: Blob | null = null;
+let chestGifFetchPromise: Promise<Blob | null> | null = null;
+
+async function getCachedChestGifBlob(): Promise<Blob | null> {
+  if (cachedChestGifBlob) return cachedChestGifBlob;
+  if (typeof fetch !== 'function') return null;
+
+  if (!chestGifFetchPromise) {
+    chestGifFetchPromise = fetch('/chest.gif')
+      .then((res) => (res.ok && typeof res.blob === 'function' ? res.blob() : null))
+      .then((blob) => {
+        if (blob) {
+          cachedChestGifBlob = blob;
+        }
+        return blob;
+      })
+      .catch(() => null);
+  }
+
+  return chestGifFetchPromise;
+}
+
+export function __resetChestGifCacheForTests(): void {
+  cachedChestGifBlob = null;
+  chestGifFetchPromise = null;
 }
 
 function prefersReducedMotion(): boolean {
@@ -24,28 +55,40 @@ function prefersReducedMotion(): boolean {
 export function ChestStationBlock({
   isDialogOpen,
   onOpenDialog,
+  onBeforeOpen,
   label = 'Add Ons',
   openDurationMs = 640,
 }: ChestStationBlockProps) {
   const [animatingOpen, setAnimatingOpen] = useState(false);
-  const [playNonce, setPlayNonce] = useState(0);
+  const [openingSrc, setOpeningSrc] = useState<string>('/chest.gif');
   const timerRef = useRef<number | null>(null);
+  const blobUrlRef = useRef<string | null>(null);
   const audio = useAudio();
+
+  function revokeBlobUrl() {
+    if (blobUrlRef.current && typeof URL.revokeObjectURL === 'function') {
+      URL.revokeObjectURL(blobUrlRef.current);
+      blobUrlRef.current = null;
+    }
+  }
 
   useEffect(() => {
     return () => {
       if (timerRef.current !== null) {
         window.clearTimeout(timerRef.current);
       }
+      revokeBlobUrl();
     };
   }, []);
 
   useEffect(() => {
     if (!isDialogOpen && !animatingOpen) {
+      revokeBlobUrl();
       return;
     }
     if (isDialogOpen && animatingOpen) {
       setAnimatingOpen(false);
+      revokeBlobUrl();
     }
   }, [isDialogOpen, animatingOpen]);
 
@@ -61,13 +104,23 @@ export function ChestStationBlock({
     }
 
     audio?.playChestOpen();
+    onBeforeOpen?.();
 
     if (prefersReducedMotion()) {
       onOpenDialog(triggerEl);
       return;
     }
 
-    setPlayNonce((prev) => prev + 1);
+    revokeBlobUrl();
+    if (cachedChestGifBlob && typeof URL.createObjectURL === 'function') {
+      const freshUrl = URL.createObjectURL(cachedChestGifBlob);
+      blobUrlRef.current = freshUrl;
+      setOpeningSrc(freshUrl);
+    } else {
+      setOpeningSrc('/chest.gif');
+      void getCachedChestGifBlob();
+    }
+
     setAnimatingOpen(true);
 
     timerRef.current = window.setTimeout(() => {
@@ -79,7 +132,7 @@ export function ChestStationBlock({
 
   const imgSrc =
     visualState === 'opening'
-      ? `/chest.gif?play=${playNonce}`
+      ? openingSrc
       : visualState === 'open'
         ? '/chest_open.png'
         : '/chest_closed.png';
@@ -89,6 +142,14 @@ export function ChestStationBlock({
       type="button"
       data-testid="station-loot-chest"
       data-chest-state={visualState}
+      onMouseEnter={() => {
+        void getCachedChestGifBlob();
+        onBeforeOpen?.();
+      }}
+      onFocus={() => {
+        void getCachedChestGifBlob();
+        onBeforeOpen?.();
+      }}
       onClick={(event) => handleActivate(event.currentTarget)}
       className="group flex flex-col items-center gap-2 rounded-sm p-2 text-center transition-transform duration-150 hover:-translate-y-1.5 hover:scale-105 focus-visible:-translate-y-1.5 focus-visible:ring-4 focus-visible:ring-amber-300 focus-visible:outline-none"
     >

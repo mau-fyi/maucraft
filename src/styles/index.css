@@ -1,0 +1,339 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Press Start 2P", "Silkscreen", ui-monospace, monospace;
+  --font-ui: "Silkscreen", ui-monospace, Menlo, Monaco, Consolas, monospace;
+  --mc-crosshair-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Cpath fill='%23000000' d='M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z'/%3E%3Cpath fill='%23ffffff' d='M11 3h2v8h8v2h-8v8h-2v-8H3v-2h8z'/%3E%3C/svg%3E") 12 12, crosshair;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--font-ui);
+}
+
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Minecraft update-title 3D extruded typography (modeled after public/logo.png) */
+.mc-gold-title {
+  font-family: var(--font-display);
+  color: #fde047;
+  text-shadow:
+    -2px -2px 0 #451a03,
+    2px -2px 0 #451a03,
+    -2px 2px 0 #451a03,
+    2px 2px 0 #451a03,
+    0 4px 0 #92400e,
+    0 7px 0 #451a03,
+    0 10px 14px rgba(0, 0, 0, 0.85);
+}
+
+.mc-gaia-title {
+  font-family: var(--font-display);
+  color: #86efac;
+  text-shadow:
+    -2px -2px 0 #14532d,
+    2px -2px 0 #14532d,
+    -2px 2px 0 #14532d,
+    2px 2px 0 #14532d,
+    0 4px 0 #166534,
+    0 6px 0 #052e16,
+    0 9px 12px rgba(0, 0, 0, 0.8);
+}
+
+.mc-helios-title {
+  font-family: var(--font-display);
+  color: #fcd34d;
+  text-shadow:
+    -2px -2px 0 #431407,
+    2px -2px 0 #431407,
+    -2px 2px 0 #431407,
+    2px 2px 0 #431407,
+    0 4px 0 #9a3412,
+    0 6px 0 #431407,
+    0 9px 12px rgba(0, 0, 0, 0.8);
+}
+
+.mc-subheader {
+  font-family: var(--font-ui);
+  color: #fef3c7;
+  text-shadow:
+    2px 2px 0 #1c1917,
+    -1px -1px 0 #1c1917;
+}
+
+/* Classic Minecraft floating block nametag */
+.mc-nametag {
+  font-family: var(--font-ui);
+  background-color: rgba(12, 10, 9, 0.78);
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #000000;
+  border: 2px solid rgba(41, 37, 36, 0.9);
+}
+
+/* Classic Minecraft oak wooden sign surface */
+.mc-oak-sign {
+  background-color: #7a502d;
+  border: 3px solid #29180b;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 224, 178, 0.24),
+    inset 0 -3px 0 rgba(30, 16, 6, 0.55),
+    0 10px 26px rgba(0, 0, 0, 0.75);
+}
+
+/* Classic Minecraft beveled GUI stone button */
+.mc-stone-btn {
+  font-family: var(--font-ui);
+  background-color: #7e7e7e;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #383838;
+  border: 2px solid #000000;
+  box-shadow:
+    inset 2px 2px 0 #b8b8b8,
+    inset -2px -2px 0 #555555;
+}
+
+.mc-stone-btn:hover:not(:disabled) {
+  background-color: #8f96b8;
+  color: #ffffa0;
+  box-shadow:
+    inset 2px 2px 0 #c6ccf0,
+    inset -2px -2px 0 #585f7a;
+}
+
+.mc-stone-btn:disabled {
+  background-color: #4f4f4f;
+  color: #a0a0a0;
+  box-shadow: inset 2px 2px 0 #666666;
+}
+
+/* Minecraft oak wooden chest GUI container & inset wood slots */
+.mc-chest-panel {
+  background-color: #c89249;
+  color: #2e1908;
+  border: 3px solid #2b1808;
+  box-shadow:
+    inset 3px 3px 0 #ebd08c,
+    inset -3px -3px 0 #70461a,
+    0 20px 44px rgba(0, 0, 0, 0.85);
+}
+
+.mc-chest-slot {
+  background-color: #7c4f23;
+  box-shadow:
+    inset 2px 2px 0 #45270c,
+    inset -2px -2px 0 #d9aa61;
+}
+
+.mc-chest-slot:hover,
+.mc-chest-slot:focus-visible {
+  background-color: #8f5c2b;
+}
+
+/* Warm oak wooden button matching the chest interior */
+.mc-chest-btn {
+  font-family: var(--font-ui);
+  background-color: #8f5b28;
+  color: #fef3c7;
+  text-shadow: 2px 2px 0 #3a1f08;
+  border: 2px solid #2b1808;
+  box-shadow:
+    inset 2px 2px 0 #cf9a53,
+    inset -2px -2px 0 #543110;
+}
+
+.mc-chest-btn:hover:not(:disabled) {
+  background-color: #a86c31;
+  color: #fef08a;
+  box-shadow:
+    inset 2px 2px 0 #e6b86e,
+    inset -2px -2px 0 #663c14;
+}
+
+/* Classic Minecraft purple-bordered item tooltip */
+.mc-tooltip {
+  background-color: rgba(16, 0, 16, 0.96);
+  border: 2px solid #100010;
+  box-shadow:
+    inset 0 0 0 2px #5000ff,
+    0 8px 20px rgba(0, 0, 0, 0.8);
+}
+
+/* Recessed warm oak tree well inside the Loot Chest */
+.mc-chest-tree-well {
+  background-color: #a46f35;
+  border: 2px solid #4a2a0d;
+  box-shadow:
+    inset 2px 2px 0 #633b14,
+    inset -2px -2px 0 #dfb56c;
+}
+
+/* Category node on the Loot Chest advancement tree */
+.mc-tree-category-node {
+  background-color: #d8aa5e;
+  color: #2e1908;
+  border: 2px solid #4a2a0d;
+  box-shadow:
+    inset 2px 2px 0 #f5db9b,
+    inset -2px -2px 0 #8a5a23;
+}
+
+/* Mod / pack advancement nodes on the oak chest tree */
+.mc-adv-node {
+  border: 2px solid #3b2009;
+  transition: transform 80ms steps(2, end), background-color 80ms ease;
+}
+
+.mc-adv-node-selected {
+  background-color: #eab308;
+  color: #2b1704;
+  box-shadow:
+    inset 2px 2px 0 #fef08a,
+    inset -2px -2px 0 #9a6507,
+    0 2px 0 #4a2a0d;
+}
+
+.mc-adv-node-locked {
+  background-color: #f3c85c;
+  color: #2b1704;
+  border-color: #4a2a0d;
+  box-shadow:
+    inset 2px 2px 0 #fef9c3,
+    inset -2px -2px 0 #a16207,
+    0 2px 0 #4a2a0d;
+}
+
+.mc-adv-node-unselected {
+  background-color: #be8a47;
+  color: #2b1808;
+  box-shadow:
+    inset 2px 2px 0 #e5bd78,
+    inset -2px -2px 0 #74491b,
+    0 2px 0 #4a2a0d;
+}
+
+.mc-adv-node-unselected:hover:not(:disabled) {
+  background-color: #cc9750;
+}
+
+.mc-adv-node-gated {
+  background-color: #8c5d2d;
+  color: #4a2c10;
+  border-color: #5c3715;
+  box-shadow:
+    inset 2px 2px 0 #6b431c,
+    inset -2px -2px 0 #ad7a41;
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.mc-export-btn {
+  font-family: var(--font-ui);
+  background-color: #2f7d32;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #143616;
+  border: 2px solid #000000;
+  box-shadow:
+    inset 2px 2px 0 #66bb6a,
+    inset -2px -2px 0 #1b5e20;
+}
+
+.mc-export-btn:hover:not(:disabled) {
+  background-color: #388e3c;
+  color: #ffffa0;
+}
+
+/* Minecraft Written Book thick leather cover & hover-red page arrows (modeled after public/book.webp) */
+.mc-book-cover {
+  background-color: #7c3d1d;
+  border: 3px solid #261106;
+  border-radius: 6px;
+  box-shadow:
+    inset 3px 3px 0 #aa6033,
+    inset -3px -3px 0 #4d220c,
+    0 20px 44px rgba(0, 0, 0, 0.85);
+}
+
+.mc-book-arrow-btn .mc-book-arrow-outline {
+  fill: #9c8462;
+  transition: fill 90ms ease;
+}
+
+.mc-book-arrow-btn .mc-book-arrow-fill {
+  fill: #e4d2aa;
+  transition: fill 90ms ease;
+}
+
+.mc-book-arrow-btn:hover:not(:disabled) .mc-book-arrow-outline,
+.mc-book-arrow-btn:focus-visible:not(:disabled) .mc-book-arrow-outline {
+  fill: #630f0f;
+}
+
+.mc-book-arrow-btn:hover:not(:disabled) .mc-book-arrow-fill,
+.mc-book-arrow-btn:focus-visible:not(:disabled) .mc-book-arrow-fill {
+  fill: #d62828;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mc-crosshair,
+  .mc-crosshair a,
+  .mc-crosshair button {
+    cursor: var(--mc-crosshair-cursor);
+  }
+}
+
+@keyframes mc-block-place {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  75% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+}
+
+@keyframes mc-block-clear {
+  0% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+.mc-wipe-block {
+  will-change: transform, opacity;
+  background-color: #79553a;
+  background-image: var(--mc-dirt-bg);
+  background-size: 100% 100%;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.08),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.55);
+}
+
+.mc-wipe-block-cover {
+  transform: scale(0);
+  opacity: 0;
+  animation: mc-block-place var(--mc-tile-ms, 110ms) steps(4, end) forwards;
+}
+
+.mc-wipe-block-reveal {
+  transform: scale(1.02);
+  opacity: 1;
+  animation: mc-block-clear var(--mc-tile-ms, 110ms) steps(4, end) forwards;
+}

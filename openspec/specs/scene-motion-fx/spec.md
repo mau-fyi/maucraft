@@ -27,3 +27,21 @@ When the visitor's operating system enables `prefers-reduced-motion: reduce`, in
 #### Scenario: Reduced motion navigates instantaneously
 - **WHEN** a visitor with `prefers-reduced-motion: reduce` clicks a world portal or uses browser Back/Forward
 - **THEN** the destination route renders immediately without displaying the animated block-wipe overlay
+
+### Requirement: Gesture-gated spatial soundscape and global mute control
+The portal SHALL play gesture-gated quiet background music (`/sounds/bg.webm`) alongside a spatial ambient mix balancing a trickling Gaia stream and weighted woodland birds against gentle Helios train-track rhythm and weighted steampunk events (piston, mechanical press, brass bell, and rare steam train whistle), shifting with pointer position on Home and paired with a persistent accessible global mute toggle.
+
+#### Scenario: Audio unlocks strictly after user interaction and honors mute persistence
+- **WHEN** a visitor opens the portal, interacts via pointer or keyboard, and toggles the global mute button
+- **THEN** no `AudioContext` or music playback starts prior to user interaction, unmuted playback starts cleanly after the first gesture, and muting silences master gain, pauses background music, and persists across reloads
+
+#### Scenario: Woodland bird chirps play on Gaia and Home without leaking into Helios
+- **WHEN** audio is unlocked and unmuted while viewing Home or `/gaia` versus `/helios`
+- **THEN** Gaia plays trickling stream droplets and weighted woodland birds while `/helios` transitions cleanly to distant train-track cadence and randomized steampunk workshop events (piston, press, bell, and rare train whistle)
+
+### Requirement: Procedural interaction and transition sound effects
+When portal audio is unlocked and unmuted, the portal SHALL play synchronized sound effects for key interactions: staggered directional dirt-block placement and break crunches during inter-page wipes, real `.ogg` audio samples for chest open/close (`/sounds/chest_open.ogg`, `/sounds/chest_close.ogg`), book page turns (`/sounds/page.ogg`), and Live Map open (`/sounds/map.ogg`), consistent UI clicks, and a completion/copy chime.
+
+#### Scenario: Interactions trigger matching procedural sound effects
+- **WHEN** an unmuted visitor navigates between Home and a realm, opens and closes the Add Ons chest, turns pages in the Information book, or copies a server address
+- **THEN** each action triggers its corresponding procedural sound effect cleanly and remains silent when muted or when Web Audio is unavailable

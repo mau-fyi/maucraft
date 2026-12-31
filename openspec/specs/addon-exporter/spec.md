@@ -61,16 +61,16 @@ The selection engine SHALL maintain a valid selection state across every action:
 The selection engine SHALL enforce `exclusiveGroup` and pairwise `conflictsWith[]` constraints deterministically: direct selection or category bulk-selection of unlocked conflicting items atomically deselects conflicting unlocked item(s) and their dependents (while auto-enabling any missing `requires[]`) and emits a resolution notice, choosing at most one member per `exclusiveGroup` (preferring `defaultSelected`) and blocking only `locked`-item conflicts.
 
 #### Scenario: Direct selection swaps mutually exclusive add-ons
-- **WHEN** `AmbientSounds` is selected and the visitor directly selects `Atmosphere` from the same `exclusiveGroup`
-- **THEN** `AmbientSounds` is deselected, `Atmosphere` becomes selected, and a structured resolution notice explains the switch
+- **WHEN** `AmbientSounds` is selected and the visitor directly selects `Atmosfera` from the same `exclusiveGroup`
+- **THEN** `AmbientSounds` is deselected, `Atmosfera` becomes selected, and a structured resolution notice explains the switch
 
 #### Scenario: Direct selection resolves pairwise hard conflict with cascade
 - **WHEN** `Vivecraft VR` and `VR Swing Sprint` are selected and the visitor directly selects `Controlify` (which conflicts with `Vivecraft VR`)
 - **THEN** `Vivecraft VR` and its dependent `VR Swing Sprint` are deselected, `Controlify` becomes selected, and a resolution notice lists the disabled items
 
 #### Scenario: Category bulk-select swaps external unlocked conflicts and picks single exclusive member
-- **WHEN** `Controlify` and `Mickey Joe's Flowers!` are selected and the visitor bulk-selects the `VR` category, or bulk-selects `Audio & Soundscape` containing both `AmbientSounds` and `Atmosphere`
-- **THEN** `Controlify` and `Mickey Joe's Flowers!` are atomically deselected with a resolution notice so `VR` enables cleanly, and at most one member of the ambient soundscape `exclusiveGroup` (preferring `defaultSelected`) is selected
+- **WHEN** `Controlify` is selected and the visitor bulk-selects the `VR` category, or bulk-selects `Audio & Soundscape` containing both `AmbientSounds` and `Atmosfera`
+- **THEN** `Controlify` is atomically deselected with a resolution notice so `VR` enables cleanly, and at most one member of the ambient soundscape `exclusiveGroup` (preferring `defaultSelected`) is selected
 
 #### Scenario: Item conflicting with a locked item stays disabled
 - **WHEN** a catalog defines an optional item that conflicts with a `locked` baseline item
@@ -95,12 +95,19 @@ The selection engine SHALL report active compatibility or performance `cautions[
 - **THEN** both items remain selected and the engine surfaces the matching caution advisory for display
 
 ### Requirement: Client-side .mrpack and servers.dat export
-The exporter SHALL build a valid Modrinth `.mrpack` ZIP archive entirely in the browser containing `modrinth.index.json` (with deduplicated `files[]` from all selected items plus `implicitFiles[]` of every category with at least one selected descendant) and an uncompressed Minecraft NBT `overrides/servers.dat` entry configured with the realm's `serverName` and `serverAddress`.
+The exporter SHALL build a valid Modrinth `.mrpack` ZIP archive entirely in the browser containing `modrinth.index.json` (with deduplicated `files[]` from all selected items plus `implicitFiles[]` normalized to `env.client: "required"`, so launchers install the exact user-chosen loadout without re-prompting for optional mods) and an uncompressed Minecraft NBT `overrides/servers.dat` entry configured with the realm's `serverName` and `serverAddress`.
 
 #### Scenario: Exported .mrpack includes deduplicated files and implicit VR bundle
 - **WHEN** a visitor selects Gaia optional add-ons including a VR item and exports the `.mrpack`
-- **THEN** the generated ZIP contains a valid `modrinth.index.json` with `formatVersion: 1`, exact realm `dependencies`, each selected item's bundled files and the VR category's `implicitFiles[]` deduplicated by `path`, and zero unselected item files
+- **THEN** the generated ZIP contains a valid `modrinth.index.json` with `formatVersion: 1`, exact realm `dependencies`, each selected item's bundled files and the VR category's `implicitFiles[]` deduplicated by `path` with `env.client: "required"`, and zero unselected item files
 
 #### Scenario: Exported .mrpack embeds valid servers.dat NBT
 - **WHEN** a visitor exports a `.mrpack` for Gaia or Helios
 - **THEN** the generated ZIP includes `overrides/servers.dat` encoded as valid uncompressed Minecraft NBT containing a `servers` compound list with `name` set to `catalog.serverName` and `ip` set to `catalog.serverAddress`
+
+### Requirement: Quick Minimum, Defaults, and Maximum loadout presets
+The Loot Chest add-on selector SHALL provide one-click `Min` (required baseline only), `Defaults` (curated default loadout), and `Max` (maximum valid compatible loadout resolving exclusions deterministically) presets that always yield a valid selection state.
+
+#### Scenario: Visitor switches between Min, Defaults, and Max presets
+- **WHEN** a visitor clicks `Min`, `Max`, or `Defaults` in the Loot Chest footer
+- **THEN** the selection updates atomically to a valid required-only, maximum-compatible, or default loadout with a status notice and accurate file count

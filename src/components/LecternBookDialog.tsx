@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAudio } from '../audio/AudioContext';
 import type { WorldConfig } from '../config/worlds';
-import { type WorldCatalog, countCatalogItems } from '../data/catalogs/types';
+import type { WorldCatalog } from '../data/catalogs/types';
 
 export interface LecternBookDialogProps {
   world: WorldConfig;
@@ -92,38 +92,40 @@ export function LecternBookDialog({ world, catalog, onClose }: LecternBookDialog
   const loaderLabel = catalog.dependencies['fabric-loader']
     ? `Fabric ${catalog.dependencies['fabric-loader']}`
     : `NeoForge ${catalog.dependencies.neoforge ?? 'unknown'}`;
-  const stats = countCatalogItems(catalog);
 
-  const pages = useMemo<BookPage[]>(
-    () => [
-      {
-        heading: `${world.name} Realm`,
-        lines: [
-          `Welcome to ${world.name}!`,
-          `Required Client: Minecraft ${catalog.dependencies.minecraft}`,
-          `Mod Loader: ${loaderLabel}`,
-          `Server Address: ${world.serverAddress}`,
-        ],
-      },
-      {
-        heading: 'Add-On Pack',
-        lines: [
-          `Pack: ${catalog.packName} (${catalog.versionId})`,
-          `${stats.totalItems} catalog add-ons (${stats.requiredItems} required).`,
-          'Open Add Ons to customize your mods and export a ready-to-import .mrpack for Prism Launcher.',
-        ],
-      },
-      {
-        heading: 'Joining & Live Map',
-        lines: [
-          `Connect directly using ${world.serverAddress}.`,
-          'Your exported .mrpack automatically pre-configures this server in your Multiplayer list.',
-          `Open Live Map to explore the real-time world map at ${world.squaremapUrl}.`,
-        ],
-      },
-    ],
-    [catalog, loaderLabel, stats.requiredItems, stats.totalItems, world],
-  );
+  const pages = useMemo<BookPage[]>(() => {
+    const welcomePage: BookPage =
+      world.id === 'gaia'
+        ? {
+            heading: 'Welcome to Gaia',
+            lines: [
+              'This is my forever world — a vanilla-like SMP with terrain, structure, and minor datapack additions tied to dungeons and quests to keep the world alive and full of adventure.',
+              "Every small build is a creative contribution that builds up Gaia's shared lore and history, down to giving our very first mine a crafted entrance.",
+              "We're taking it slow and enjoying every game mechanic instead of rushing the end game or building overpowered farms. When we're ready for a new beginning, we'll venture somewhere new and start over, keeping Gaia up to date with fresh chunks.",
+            ],
+          }
+        : {
+            heading: 'Welcome to Helios',
+            lines: [
+              'Helios is modded with the Create suite to enable engineering with vehicles, railways, and electricity to build the ultimate steampunk and solarpunk world.',
+              'From kinetic factories and sky-bound contraptions to powered grids, Helios is built for collaborative industrial creativity.',
+              'The realm stays pinned to a synchronized Create baseline so all machines and vehicles run smoothly together.',
+            ],
+          };
+
+    const joinPage: BookPage = {
+      heading: 'How to Join',
+      lines: [
+        `Requirements: Minecraft ${catalog.dependencies.minecraft} · ${loaderLabel}`,
+        '1. Whitelist: Send me your Minecraft username to get whitelisted.',
+        '2. Prepare Client: Install Prism Launcher (prismlauncher.org) and sign in with your Minecraft account.',
+        '3. Pick Add-Ons: Open Add Ons (the chest) to choose your optional add-ons — the Required section is always included — then click Export .mrpack.',
+        `4. Import in Prism: Click Add Instance → Import (or drag and drop the .mrpack file into Prism), click OK, and launch. ${world.serverAddress} is already in your Multiplayer list!`,
+      ],
+    };
+
+    return [welcomePage, joinPage];
+  }, [catalog.dependencies.minecraft, loaderLabel, world.id, world.serverAddress]);
 
   const goToPage = useCallback(
     (delta: number) => {
@@ -194,7 +196,7 @@ export function LecternBookDialog({ world, catalog, onClose }: LecternBookDialog
         <div className="mc-book-cover p-3.5 sm:p-4">
           <div
             data-testid="lectern-book-page"
-            className="pixel-art relative flex h-[430px] w-[min(86vw,356px)] flex-col justify-between bg-[#fbf0d8] py-6 pr-8 pl-9 text-[#21180f] sm:h-[440px]"
+            className="pixel-art relative flex h-[470px] w-[min(90vw,440px)] flex-col justify-between bg-[#fbf0d8] py-5 pr-8 pl-9 text-[#21180f] sm:h-[490px]"
             style={{
               backgroundImage: BOOK_PAGE_BG,
               backgroundSize: '100% 100%',
@@ -211,12 +213,12 @@ export function LecternBookDialog({ world, catalog, onClose }: LecternBookDialog
 
               <h2
                 id="lectern-book-title"
-                className="mt-2.5 border-b-2 border-[#cfb98e] pb-2 text-sm font-bold tracking-wide text-[#2c1b0c] sm:text-base"
+                className="mt-2 border-b-2 border-[#cfb98e] pb-1.5 text-sm font-bold tracking-wide text-[#2c1b0c] sm:text-base"
               >
                 {currentPage.heading}
               </h2>
 
-              <div className="mt-4 space-y-3 text-xs leading-relaxed sm:text-[13px]">
+              <div className="mt-3 space-y-2.5 text-[11px] leading-relaxed sm:text-xs">
                 {currentPage.lines.map((line, idx) => (
                   <p key={idx}>{line}</p>
                 ))}
@@ -224,7 +226,7 @@ export function LecternBookDialog({ world, catalog, onClose }: LecternBookDialog
             </div>
 
             {/* Minecraft pixel page-turn arrows (turn crimson red on hover/focus) */}
-            <div className="mt-4 flex shrink-0 items-center justify-between pt-2">
+            <div className="mt-3 flex shrink-0 items-center justify-between pt-1">
               <button
                 type="button"
                 data-testid="book-prev-page"

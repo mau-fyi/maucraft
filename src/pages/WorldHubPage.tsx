@@ -1,16 +1,25 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { CartographyDialog } from '../components/CartographyDialog';
-import { ChestStationBlock } from '../components/ChestStationBlock';
-import { LecternBookDialog } from '../components/LecternBookDialog';
-import { MinecraftTitlePlaque } from '../components/MinecraftTitlePlaque';
-import { WoodenSignboard } from '../components/WoodenSignboard';
-import { type DialogStationId, WORLDS_BY_ID, type WorldId } from '../config/worlds';
-import { getCachedWorldCatalog, loadWorldCatalog } from '../data/catalogs/loader';
-import type { WorldCatalog } from '../data/catalogs/types';
-import { DEFAULT_COMPOSITE_LAYERS, SceneCanvas } from '../scene/SceneCanvas';
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
+import { CartographyDialog } from "../components/CartographyDialog";
+import { ChestStationBlock } from "../components/ChestStationBlock";
+import { LecternBookDialog } from "../components/LecternBookDialog";
+import { MinecraftTitlePlaque } from "../components/MinecraftTitlePlaque";
+import { WoodenSignboard } from "../components/WoodenSignboard";
+import {
+  type DialogStationId,
+  WORLDS_BY_ID,
+  type WorldId,
+} from "../config/worlds";
+import {
+  getCachedWorldCatalog,
+  loadWorldCatalog,
+} from "../data/catalogs/loader";
+import type { WorldCatalog } from "../data/catalogs/types";
+import { DEFAULT_COMPOSITE_LAYERS, SceneCanvas } from "../scene/SceneCanvas";
 
 const loadChestDialogModule = () =>
-  import('../components/ChestDialog').then((mod) => ({ default: mod.ChestDialog }));
+  import("../components/ChestDialog").then((mod) => ({
+    default: mod.ChestDialog,
+  }));
 
 const LazyChestDialog = lazy(loadChestDialogModule);
 
@@ -21,8 +30,12 @@ export interface WorldHubPageProps {
 
 export function WorldHubPage({ worldId, onSceneReady }: WorldHubPageProps) {
   const world = WORLDS_BY_ID[worldId];
-  const [catalog, setCatalog] = useState<WorldCatalog | null>(() => getCachedWorldCatalog(worldId));
-  const [activeStation, setActiveStation] = useState<DialogStationId | null>(null);
+  const [catalog, setCatalog] = useState<WorldCatalog | null>(() =>
+    getCachedWorldCatalog(worldId),
+  );
+  const [activeStation, setActiveStation] = useState<DialogStationId | null>(
+    null,
+  );
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
@@ -43,7 +56,10 @@ export function WorldHubPage({ worldId, onSceneReady }: WorldHubPageProps) {
     };
   }, [worldId]);
 
-  function openStation(stationId: DialogStationId, triggerEl: HTMLButtonElement | null) {
+  function openStation(
+    stationId: DialogStationId,
+    triggerEl: HTMLButtonElement | null,
+  ) {
     lastTriggerRef.current = triggerEl;
     setActiveStation(stationId);
   }
@@ -82,7 +98,9 @@ export function WorldHubPage({ worldId, onSceneReady }: WorldHubPageProps) {
                 <button
                   type="button"
                   data-testid="station-lectern"
-                  onClick={(event) => openStation('lectern', event.currentTarget)}
+                  onClick={(event) =>
+                    openStation("lectern", event.currentTarget)
+                  }
                   className="group flex flex-col items-center gap-2 rounded-sm p-2 text-center transition-transform duration-150 hover:-translate-y-1.5 hover:scale-105 focus-visible:-translate-y-1.5 focus-visible:ring-4 focus-visible:ring-amber-300 focus-visible:outline-none"
                 >
                   <img
@@ -94,14 +112,16 @@ export function WorldHubPage({ worldId, onSceneReady }: WorldHubPageProps) {
                     className="pixel-art h-auto w-28 object-contain drop-shadow-[0_10px_14px_rgba(0,0,0,0.8)] sm:w-32"
                   />
                   <span className="mc-nametag px-3 py-1 text-xs font-bold tracking-wider uppercase">
-                    Information
+                    info
                   </span>
                 </button>
 
                 <button
                   type="button"
                   data-testid="station-cartography"
-                  onClick={(event) => openStation('cartography', event.currentTarget)}
+                  onClick={(event) =>
+                    openStation("cartography", event.currentTarget)
+                  }
                   className="group flex flex-col items-center gap-2 rounded-sm p-2 text-center transition-transform duration-150 hover:-translate-y-1.5 hover:scale-105 focus-visible:-translate-y-1.5 focus-visible:ring-4 focus-visible:ring-amber-300 focus-visible:outline-none"
                 >
                   <img
@@ -119,12 +139,12 @@ export function WorldHubPage({ worldId, onSceneReady }: WorldHubPageProps) {
 
                 <ChestStationBlock
                   label="Add Ons"
-                  isDialogOpen={activeStation === 'loot-chest'}
+                  isDialogOpen={activeStation === "loot-chest"}
                   onBeforeOpen={() => {
                     void loadChestDialogModule();
                     void loadWorldCatalog(worldId);
                   }}
-                  onOpenDialog={(el) => openStation('loot-chest', el)}
+                  onOpenDialog={(el) => openStation("loot-chest", el)}
                 />
               </div>
             </section>
@@ -132,17 +152,25 @@ export function WorldHubPage({ worldId, onSceneReady }: WorldHubPageProps) {
         }
       />
 
-      {activeStation === 'cartography' ? (
+      {activeStation === "cartography" ? (
         <CartographyDialog world={world} onClose={closeStation} />
       ) : null}
 
-      {activeStation === 'lectern' && catalog ? (
-        <LecternBookDialog world={world} catalog={catalog} onClose={closeStation} />
+      {activeStation === "lectern" && catalog ? (
+        <LecternBookDialog
+          world={world}
+          catalog={catalog}
+          onClose={closeStation}
+        />
       ) : null}
 
-      {activeStation === 'loot-chest' && catalog ? (
+      {activeStation === "loot-chest" && catalog ? (
         <Suspense fallback={null}>
-          <LazyChestDialog world={world} catalog={catalog} onClose={closeStation} />
+          <LazyChestDialog
+            world={world}
+            catalog={catalog}
+            onClose={closeStation}
+          />
         </Suspense>
       ) : null}
     </main>

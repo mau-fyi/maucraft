@@ -32,8 +32,8 @@ describe('WorldHubPage stations', () => {
     expect(screen.getByTestId('wooden-signboard')).toBeInTheDocument();
     expect(screen.queryByTestId('station-signboard')).not.toBeInTheDocument();
 
-    // Block sprites with floating labels beneath each block (Information, Live Map, Add Ons)
-    expect(screen.getByTestId('station-lectern')).toHaveTextContent('Information');
+    // Block sprites with floating labels beneath each block (info, Live Map, Add Ons)
+    expect(screen.getByTestId('station-lectern')).toHaveTextContent(/^info$/i);
     expect(screen.getByTestId('station-cartography')).toHaveTextContent('Live Map');
     expect(screen.getByTestId('station-loot-chest')).toHaveTextContent('Add Ons');
     expect(screen.getByTestId('lectern-block-sprite')).toHaveAttribute('src', '/lectern.png');
@@ -56,8 +56,10 @@ describe('WorldHubPage stations', () => {
       'Copied gaia.itsmau.fyi to clipboard!',
     );
 
-    // Open Lectern Written Book
+    // Open Information Written Book
     await user.click(screen.getByTestId('station-lectern'));
+    expect(screen.getByTestId('lectern-book-page')).toHaveTextContent('Welcome to Gaia');
+    await user.click(screen.getByTestId('book-next-page'));
     expect(screen.getByTestId('lectern-book-page')).toHaveTextContent('Minecraft 1.21.4');
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();

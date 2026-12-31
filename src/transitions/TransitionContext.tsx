@@ -15,6 +15,7 @@ import {
   useLocation,
   useNavigate,
 } from 'react-router-dom';
+import { useAudio } from '../audio/AudioContext';
 import { BlockWipeOverlay } from './BlockWipeOverlay';
 import { type WipeDirection, type WipePhase, resolveWipeDirection } from './blockWipe';
 
@@ -54,6 +55,7 @@ export function TransitionProvider({
 }: TransitionProviderProps) {
   const location = useLocation();
   const navigate = useNavigate();
+  const audio = useAudio();
 
   const [displayedLocation, setDisplayedLocation] = useState<Location>(location);
   const [phase, setPhase] = useState<WipePhase>('idle');
@@ -85,11 +87,13 @@ export function TransitionProvider({
 
       setDirection(wipeDir);
       setPhase('covering');
+      audio?.playBlockWipeCascade('place', wipeDir, sweepMs);
 
       const swapTimer = window.setTimeout(() => {
         onCovered();
         const revealTimer = window.setTimeout(() => {
           setPhase('revealing');
+          audio?.playBlockWipeCascade('break', wipeDir, sweepMs);
           const finishTimer = window.setTimeout(() => {
             setPhase('idle');
           }, totalRevealMs);
@@ -100,7 +104,7 @@ export function TransitionProvider({
 
       timersRef.current.push(swapTimer);
     },
-    [clearTimers, holdMs, sweepMs, tileDurationMs],
+    [audio, clearTimers, holdMs, sweepMs, tileDurationMs],
   );
 
   // Intercept browser Back / Forward (popstate) or external router navigations

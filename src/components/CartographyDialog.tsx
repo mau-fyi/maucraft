@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useAudio } from '../audio/AudioContext';
 import type { WorldConfig } from '../config/worlds';
 import { MinecraftMapFrame } from './MinecraftMapFrame';
 
@@ -18,8 +19,17 @@ export function CartographyDialog({
   loadTimeoutMs = DEFAULT_LOAD_TIMEOUT_MS,
 }: CartographyDialogProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
+  const audio = useAudio();
+  const playedOpenRef = useRef(false);
   const [loadState, setLoadState] = useState<MapLoadState>('loading');
   const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    if (!playedOpenRef.current) {
+      playedOpenRef.current = true;
+      audio?.playMapOpen();
+    }
+  }, [audio]);
 
   useEffect(() => {
     dialogRef.current?.focus();
@@ -48,6 +58,7 @@ export function CartographyDialog({
   }, [loadState, loadTimeoutMs, attempt]);
 
   function handleRetry() {
+    audio?.playUiClick();
     setLoadState('loading');
     setAttempt((prev) => prev + 1);
   }

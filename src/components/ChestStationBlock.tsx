@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useAudio } from '../audio/AudioContext';
 
 export type ChestVisualState = 'closed' | 'opening' | 'open';
 
@@ -29,6 +30,7 @@ export function ChestStationBlock({
   const [animatingOpen, setAnimatingOpen] = useState(false);
   const [playNonce, setPlayNonce] = useState(0);
   const timerRef = useRef<number | null>(null);
+  const audio = useAudio();
 
   useEffect(() => {
     return () => {
@@ -57,6 +59,8 @@ export function ChestStationBlock({
     if (isDialogOpen || animatingOpen) {
       return;
     }
+
+    audio?.playChestOpen();
 
     if (prefersReducedMotion()) {
       onOpenDialog(triggerEl);

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useAudio } from '../audio/AudioContext';
 import type { WorldConfig } from '../config/worlds';
 import { useServerStatus } from '../hooks/useServerStatus';
 import { ChatToast } from './ChatToast';
@@ -81,6 +82,7 @@ export function WoodenSignboard({
   refreshIntervalMs,
 }: WoodenSignboardProps) {
   const { status } = useServerStatus(world.statusApiUrl, { refreshIntervalMs });
+  const audio = useAudio();
   const [toast, setToast] = useState<ToastState | null>(null);
   const [copiedRecently, setCopiedRecently] = useState(false);
   const toastTimerRef = useRef<number | null>(null);
@@ -112,6 +114,7 @@ export function WoodenSignboard({
         throw new Error('Clipboard API unavailable');
       }
       await navigator.clipboard.writeText(world.serverAddress);
+      audio?.playCopyChime();
       showToast(
         {
           message: `Copied ${world.serverAddress} to clipboard!`,

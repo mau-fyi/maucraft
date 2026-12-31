@@ -1,5 +1,7 @@
-import { useCallback, useState } from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { useCallback, useEffect, useState } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { AudioProvider, useAudio } from './audio/AudioContext';
+import type { AudioSceneMode } from './audio/soundEngine';
 import { LoadingShell } from './components/LoadingShell';
 import { HomePage } from './pages/HomePage';
 import { WorldHubPage } from './pages/WorldHubPage';
@@ -12,8 +14,36 @@ export interface AppProps {
   skipTransitions?: boolean;
 }
 
+function resolveAudioSceneMode(pathname: string): AudioSceneMode {
+  if (pathname === '/gaia') return 'gaia';
+  if (pathname === '/helios') return 'helios';
+  if (pathname === '/') return 'home';
+  return 'none';
+}
+
 function TransitionedRoutes({ onSceneReady }: { onSceneReady: () => void }) {
   const transition = usePageTransition();
+  const routerLocation = useLocation();
+  const audio = useAudio();
+  const activePathname = transition?.displayedLocation.pathname ?? routerLocation.pathname;
+
+  // Keep spatial ambience synced with the displayed realm (Home split vs Gaia vs Helios)
+  useEffect(() => {
+    audio?.setSceneMode(resolveAudioSceneMode(activePathname));
+  }, [activePathname, audio]);
+
+  // On Home, shift spatial Gaia (left) vs Helios (right) balance gently with desktop pointer X
+  useEffect(() => {
+    if (activePathname !== '/' || !audio) return;
+
+    function handlePointerMove(event: PointerEvent) {
+      if (window.innerWidth <= 0) return;
+      audio?.setSpatialBalance(event.clientX / window.innerWidth);
+    }
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    return () => window.removeEventListener('pointermove', handlePointerMove);
+  }, [activePathname, audio]);
 
   return (
     <Routes location={transition?.displayedLocation}>
@@ -28,9 +58,10 @@ function TransitionedRoutes({ onSceneReady }: { onSceneReady: () => void }) {
   );
 }
 
-export function App({ skipLoader = false, skipTransitions = false }: AppProps) {
+function AppShell({ skipLoader = false, skipTransitions = false }: AppProps) {
   const [sceneReady, setSceneReady] = useState(skipLoader);
   const [loaderDone, setLoaderDone] = useState(skipLoader);
+  const audio = useAudio();
 
   const handleSceneReady = useCallback(() => {
     setSceneReady(true);
@@ -38,7 +69,8 @@ export function App({ skipLoader = false, skipTransitions = false }: AppProps) {
 
   const handleLoaderComplete = useCallback(() => {
     setLoaderDone(true);
-  }, []);
+    audio?.playLoadChime();
+  }, [audio]);
 
   return (
     <TransitionProvider disabled={skipTransitions}>
@@ -48,5 +80,13 @@ export function App({ skipLoader = false, skipTransitions = false }: AppProps) {
 
       <TransitionedRoutes onSceneReady={handleSceneReady} />
     </TransitionProvider>
+  );
+}
+
+export function App(props: AppProps) {
+  return (
+    <AudioProvider>
+      <AppShell {...props} />
+    </AudioProvider>
   );
 }

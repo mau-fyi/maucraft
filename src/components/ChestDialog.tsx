@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useAudio } from '../audio/AudioContext';
 import type { WorldConfig } from '../config/worlds';
 import type {
   AddonType,
@@ -564,7 +565,13 @@ function CategoryTreeNode({
 
 export function ChestDialog({ world, catalog, onClose }: ChestDialogProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const audio = useAudio();
   const index = useMemo(() => buildCatalogIndex(catalog), [catalog]);
+
+  const handleClose = useCallback(() => {
+    audio?.playChestClose();
+    onClose();
+  }, [audio, onClose]);
 
   const [selected, setSelected] = useState<SelectionState>(() => createInitialSelection(index));
   const [collapsedIds, setCollapsedIds] = useState<ReadonlySet<string>>(() => new Set());
@@ -586,13 +593,13 @@ export function ChestDialog({ world, catalog, onClose }: ChestDialogProps) {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
         event.preventDefault();
-        onClose();
+        handleClose();
       }
     }
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+  }, [handleClose]);
 
   const activeCautions = useMemo(() => getActiveCautions(index, selected), [index, selected]);
   const exportFiles = useMemo(() => resolveExportFiles(index, selected), [index, selected]);
@@ -615,6 +622,7 @@ export function ChestDialog({ world, catalog, onClose }: ChestDialogProps) {
   }
 
   function handleToggleCollapse(categoryId: string) {
+    audio?.playUiClick();
     setCollapsedIds((prev) => {
       const next = new Set(prev);
       if (next.has(categoryId)) {
@@ -627,6 +635,7 @@ export function ChestDialog({ world, catalog, onClose }: ChestDialogProps) {
   }
 
   function handleToggleItem(itemId: string) {
+    audio?.playUiClick();
     const result = toggleItem(index, selected, itemId);
     setSelected(result.selected);
     setResolution(result.resolution.message ? result.resolution : null);
@@ -634,6 +643,7 @@ export function ChestDialog({ world, catalog, onClose }: ChestDialogProps) {
   }
 
   function handleToggleCategory(categoryId: string) {
+    audio?.playUiClick();
     const result = toggleCategory(index, selected, categoryId);
     setSelected(result.selected);
     setResolution(result.resolution.message ? result.resolution : null);
@@ -641,6 +651,7 @@ export function ChestDialog({ world, catalog, onClose }: ChestDialogProps) {
   }
 
   function handleReset() {
+    audio?.playUiClick();
     const result = resetSelection(index);
     setSelected(result.selected);
     setResolution({
@@ -656,6 +667,7 @@ export function ChestDialog({ world, catalog, onClose }: ChestDialogProps) {
   function handleExport() {
     const pack = buildMrpackArchive(index, selected);
     triggerMrpackDownload(pack);
+    audio?.playCopyChime();
     setExportNotice(
       `Exported ${pack.filename} (${selected.size} add-ons, ${pack.index.files.length} files + servers.dat)`,
     );
@@ -667,7 +679,7 @@ export function ChestDialog({ world, catalog, onClose }: ChestDialogProps) {
       className="fixed inset-0 z-40 flex items-center justify-center bg-stone-950/75 p-2 sm:p-4"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
-          onClose();
+          handleClose();
         }
       }}
     >
@@ -696,7 +708,7 @@ export function ChestDialog({ world, catalog, onClose }: ChestDialogProps) {
             ref={closeBtnRef}
             type="button"
             data-testid="station-close-button"
-            onClick={onClose}
+            onClick={handleClose}
             className="mc-chest-btn px-3 py-1 text-xs font-bold tracking-wider uppercase focus-visible:ring-4 focus-visible:ring-amber-300 focus-visible:outline-none"
           >
             Close
@@ -740,7 +752,10 @@ export function ChestDialog({ world, catalog, onClose }: ChestDialogProps) {
             <span>{resolution.message}</span>
             <button
               type="button"
-              onClick={() => setResolution(null)}
+              onClick={() => {
+                audio?.playUiClick();
+                setResolution(null);
+              }}
               aria-label="Dismiss resolution notice"
               className="px-1.5 text-xs font-bold text-[#5c3a0e] hover:text-black"
             >

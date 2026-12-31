@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useAudio } from '../audio/AudioContext';
 import type { WorldConfig } from '../config/worlds';
 import { type WorldCatalog, countCatalogItems } from '../data/catalogs/schema';
 
@@ -84,6 +85,8 @@ function MinecraftBookArrow({ direction }: { direction: 'prev' | 'next' }) {
 
 export function LecternBookDialog({ world, catalog, onClose }: LecternBookDialogProps) {
   const doneBtnRef = useRef<HTMLButtonElement>(null);
+  const audio = useAudio();
+  const playedOpenRef = useRef(false);
   const [pageIndex, setPageIndex] = useState(0);
 
   const loaderLabel = catalog.dependencies['fabric-loader']
@@ -122,23 +125,49 @@ export function LecternBookDialog({ world, catalog, onClose }: LecternBookDialog
     [catalog, loaderLabel, stats.requiredItems, stats.totalItems, world],
   );
 
+  const goToPage = useCallback(
+    (delta: number) => {
+      setPageIndex((prev) => {
+        const next = Math.max(0, Math.min(pages.length - 1, prev + delta));
+        if (next !== prev) {
+          audio?.playPageTurn();
+        }
+        return next;
+      });
+    },
+    [audio, pages.length],
+  );
+
+  const handleClose = useCallback(() => {
+    audio?.playUiClick();
+    onClose();
+  }, [audio, onClose]);
+
+  // Play `/sounds/page.ogg` once when the Information book opens
+  useEffect(() => {
+    if (!playedOpenRef.current) {
+      playedOpenRef.current = true;
+      audio?.playPageTurn();
+    }
+  }, [audio]);
+
   useEffect(() => {
     doneBtnRef.current?.focus();
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
         event.preventDefault();
-        onClose();
+        handleClose();
       } else if (event.key === 'ArrowRight') {
-        setPageIndex((prev) => Math.min(pages.length - 1, prev + 1));
+        goToPage(1);
       } else if (event.key === 'ArrowLeft') {
-        setPageIndex((prev) => Math.max(0, prev - 1));
+        goToPage(-1);
       }
     }
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose, pages.length]);
+  }, [goToPage, handleClose]);
 
   const currentPage = pages[pageIndex]!;
   const hasPrev = pageIndex > 0;
@@ -150,7 +179,7 @@ export function LecternBookDialog({ world, catalog, onClose }: LecternBookDialog
       className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-4 bg-stone-950/80 p-4"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
-          onClose();
+          handleClose();
         }
       }}
     >
@@ -201,7 +230,7 @@ export function LecternBookDialog({ world, catalog, onClose }: LecternBookDialog
                 data-testid="book-prev-page"
                 aria-label="Previous page"
                 disabled={!hasPrev}
-                onClick={() => setPageIndex((prev) => Math.max(0, prev - 1))}
+                onClick={() => goToPage(-1)}
                 className={`mc-book-arrow-btn p-1 focus-visible:ring-4 focus-visible:ring-amber-400 focus-visible:outline-none ${
                   hasPrev ? 'cursor-pointer opacity-100' : 'pointer-events-none opacity-0'
                 }`}
@@ -214,7 +243,7 @@ export function LecternBookDialog({ world, catalog, onClose }: LecternBookDialog
                 data-testid="book-next-page"
                 aria-label="Next page"
                 disabled={!hasNext}
-                onClick={() => setPageIndex((prev) => Math.min(pages.length - 1, prev + 1))}
+                onClick={() => goToPage(1)}
                 className={`mc-book-arrow-btn p-1 focus-visible:ring-4 focus-visible:ring-amber-400 focus-visible:outline-none ${
                   hasNext ? 'cursor-pointer opacity-100' : 'pointer-events-none opacity-0'
                 }`}
@@ -229,7 +258,7 @@ export function LecternBookDialog({ world, catalog, onClose }: LecternBookDialog
           ref={doneBtnRef}
           type="button"
           data-testid="station-close-button"
-          onClick={onClose}
+          onClick={handleClose}
           className="mc-stone-btn w-48 py-2 text-xs font-bold tracking-wider uppercase focus-visible:ring-4 focus-visible:ring-amber-300 focus-visible:outline-none"
         >
           Done

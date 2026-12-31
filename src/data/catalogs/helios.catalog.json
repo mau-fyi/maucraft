@@ -1,0 +1,964 @@
+{
+  "schemaVersion": 1,
+  "worldId": "helios",
+  "packName": "MauCraft - Helios",
+  "versionId": "0.2.0-catalog",
+  "serverName": "MauCraft Helios",
+  "serverAddress": "helios.itsmau.fyi",
+  "dependencies": {
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.120"
+  },
+  "categories": [
+    {
+      "id": "required",
+      "name": "Required Baseline",
+      "description": "Pinned Create engineering suite and core performance/social baseline for Helios.",
+      "items": [
+        {
+          "id": "create",
+          "name": "Create",
+          "description": "Kinetic gears, trains, and brass automation (includes Flywheel renderer).",
+          "addonType": "mod",
+          "locked": true,
+          "defaultSelected": true,
+          "files": [
+            {
+              "path": "mods/create-1.21.1-6.0.2-neoforge.jar",
+              "hashes": {
+                "sha1": "2f5792a2ae43b399c3fabe9fbbcee9b87ce2f704",
+                "sha512": "d5a7aa249b99f54c5b24694be0ee06ebc37c4cb9c6790c89de28cc1aafd3a0c8694d7f344ec3da24a824e07b4b1a24bf5b2fb01cf89a3397ed2e5e6da0df1f56"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/create-1.21.1-6.0.2-neoforge/versions/0.2.0/create-1.21.1-6.0.2-neoforge.jar"
+              ],
+              "fileSize": 15400000,
+              "env": {
+                "client": "required",
+                "server": "required"
+              }
+            }
+          ]
+        },
+        {
+          "id": "create-aeronautics",
+          "name": "Create: Aeronautics",
+          "description": "Simulated physics contraptions and airship engineering for Create.",
+          "addonType": "mod",
+          "locked": true,
+          "defaultSelected": true,
+          "files": [
+            {
+              "path": "mods/create-aeronautics-1.21.1-neoforge.jar",
+              "hashes": {
+                "sha1": "f6b23ecdbf854ab872ebf645ca67adb84a2d6c21",
+                "sha512": "2187fedc1b192a1776ffcf374564013166840b2aab0b96c0e46adececca8832e97b4fc51f3ec53b328eac0deb930e7d86776ce174f8ffd1e0feea1ec8c59a280"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/create-aeronautics-1.21.1-neoforge/versions/0.2.0/create-aeronautics-1.21.1-neoforge.jar"
+              ],
+              "fileSize": 6840000,
+              "env": {
+                "client": "required",
+                "server": "required"
+              }
+            }
+          ]
+        },
+        {
+          "id": "create-steam-n-rails",
+          "name": "Create: Steam 'n Rails",
+          "description": "Expanded railway bogeys, narrow-gauge tracks, and conductor utilities.",
+          "addonType": "mod",
+          "locked": true,
+          "defaultSelected": true,
+          "files": [
+            {
+              "path": "mods/Steam_Rails-1.6.7-neoforge-1.21.1.jar",
+              "hashes": {
+                "sha1": "9a393f4891f367fdd7a850faa517fd55bf3845d1",
+                "sha512": "944c92466a446aaeff046499bc2a2ae19b10f5a54998b832f20e8ebc71bb512a5bbe47cb702b429209c2cd98e2eafb2c86a8ae7cd3e6b993e5790d428b93a8a9"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/Steam_Rails-1.6.7-neoforge-1.21.1/versions/0.2.0/Steam_Rails-1.6.7-neoforge-1.21.1.jar"
+              ],
+              "fileSize": 4210000,
+              "env": {
+                "client": "required",
+                "server": "required"
+              }
+            }
+          ]
+        },
+        {
+          "id": "create-crafts-and-additions",
+          "name": "Create: Crafts & Additions",
+          "description": "Bridges Create rotational power with Forge Energy electricity and coils.",
+          "addonType": "mod",
+          "locked": true,
+          "defaultSelected": true,
+          "files": [
+            {
+              "path": "mods/createaddition-1.21.1-1.3.0.jar",
+              "hashes": {
+                "sha1": "9162119d08b8fc9471477e1dd8225d60381fca6c",
+                "sha512": "c77f1a19e01735c62c7139ab0e1a220e95b51a3873053c9c704b5b7af25ac5a0fdd8f2d9f24c4c83b84b2746535169c0d92a88d4848692f88a34cb5b0a0a50c2"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/createaddition-1.21.1-1.3.0/versions/0.2.0/createaddition-1.21.1-1.3.0.jar"
+              ],
+              "fileSize": 3180000,
+              "env": {
+                "client": "required",
+                "server": "required"
+              }
+            }
+          ]
+        },
+        {
+          "id": "create-copycats-plus",
+          "name": "Create: Copycats+",
+          "description": "Expanded architectural copycat slabs, stairs, bytes, and frames.",
+          "addonType": "mod",
+          "locked": true,
+          "defaultSelected": true,
+          "files": [
+            {
+              "path": "mods/copycats-2.2.2+mc.1.21.1-neoforge.jar",
+              "hashes": {
+                "sha1": "5809b9a425bca2b3b2ed03fe212774707eb3b337",
+                "sha512": "186b19faa6c6a0a0ab4dd702deb44fc536e98f4ecb4affb2b4c27afe03e774fb97a2b8ab06488c698f75479907abdef871b316cdfa01eb9f6c5981bce72ff593"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/copycats-2.2.2+mc.1.21.1-neoforge/versions/0.2.0/copycats-2.2.2+mc.1.21.1-neoforge.jar"
+              ],
+              "fileSize": 1940000,
+              "env": {
+                "client": "required",
+                "server": "required"
+              }
+            }
+          ]
+        },
+        {
+          "id": "create-enchantment-industry",
+          "name": "Create: Enchantment Industries",
+          "description": "Automated liquid experience piping, printing, and hyper-enchanting.",
+          "addonType": "mod",
+          "locked": true,
+          "defaultSelected": true,
+          "files": [
+            {
+              "path": "mods/create_enchantment_industry-2.0.4-neoforge.jar",
+              "hashes": {
+                "sha1": "9ca11cd7472df83d7dba4dab148f62aab96a9e32",
+                "sha512": "836ba9de9a30e33c564dd9148e8ef605798cd90f3561bdfc2662a0de4281eb32ecdf22b1e6ea8fb3ca04a55440dae50ef4dbc9903550980ce8833fed1f13bd9e"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/create_enchantment_industry-2.0.4-neoforge/versions/0.2.0/create_enchantment_industry-2.0.4-neoforge.jar"
+              ],
+              "fileSize": 1120000,
+              "env": {
+                "client": "required",
+                "server": "required"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sodium",
+          "name": "Sodium",
+          "description": "High-FPS rendering optimization engine for NeoForge.",
+          "addonType": "mod",
+          "locked": true,
+          "defaultSelected": true,
+          "files": [
+            {
+              "path": "mods/sodium-neoforge-0.6.5+mc1.21.1.jar",
+              "hashes": {
+                "sha1": "0f1c02b1e141e45de8b943b5055e9fa75390df76",
+                "sha512": "4ce8890551176deadc8ec21d75133cd20783157867fe2c2defa209bf184377131c7ccfc1df045e6331ada36020d4d8176bd7c7ca7325f7b1cc1591d22d6878aa"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/sodium-neoforge-0.6.5+mc1.21.1/versions/0.2.0/sodium-neoforge-0.6.5+mc1.21.1.jar"
+              ],
+              "fileSize": 1140000,
+              "env": {
+                "client": "required",
+                "server": "unsupported"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lithium",
+          "name": "Lithium",
+          "description": "Game logic and tick-loop performance optimizations.",
+          "addonType": "mod",
+          "locked": true,
+          "defaultSelected": true,
+          "files": [
+            {
+              "path": "mods/lithium-neoforge-0.14.7+mc1.21.1.jar",
+              "hashes": {
+                "sha1": "368eeaeb165dabef7430534514a31c87b07afc32",
+                "sha512": "de62506021646324c1363d4c44497c6f6bed7e6b84f5d3af28e685da301a0f7524e0b30719e4e6c05b544e198ac98923e0bf4a06f96922fac71bc20ee4dc8674"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/lithium-neoforge-0.14.7+mc1.21.1/versions/0.2.0/lithium-neoforge-0.14.7+mc1.21.1.jar"
+              ],
+              "fileSize": 685000,
+              "env": {
+                "client": "required",
+                "server": "required"
+              }
+            }
+          ]
+        },
+        {
+          "id": "plasmo-voice",
+          "name": "Plasmo Voice",
+          "description": "Proximity voice chat across factories and airships.",
+          "addonType": "mod",
+          "locked": true,
+          "defaultSelected": true,
+          "files": [
+            {
+              "path": "mods/plasmovoice-neoforge-2.1.3.jar",
+              "hashes": {
+                "sha1": "e4d45acf100e37febb6007b6e308d7a92435c110",
+                "sha512": "f02c48ecce22cacd8b1ab02b96b11d08184766e06a29665852a32dda0bb24f89e0c74e588397286121fd9f5c4830d270a393323903063cdba5fa32f5d42c8fc8"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/plasmovoice-neoforge-2.1.3/versions/0.2.0/plasmovoice-neoforge-2.1.3.jar"
+              ],
+              "fileSize": 3440000,
+              "env": {
+                "client": "required",
+                "server": "required"
+              }
+            }
+          ]
+        },
+        {
+          "id": "no-chat-reports",
+          "name": "No Chat Reports",
+          "description": "Strips cryptographic chat signatures for private server chat.",
+          "addonType": "mod",
+          "locked": true,
+          "defaultSelected": true,
+          "files": [
+            {
+              "path": "mods/nochatreports-neoforge-2.10.1.jar",
+              "hashes": {
+                "sha1": "33eb92ff474f536e05b73f1eab27938552956d31",
+                "sha512": "2ace9d1c0ada45f9e6807edff18f67a356cda9e0479597cce13712ef6fa3acf26c8861eb4ff405e55854b456600cd8940bb3a0b47e6d76d605e1afaf1ec7c67d"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/nochatreports-neoforge-2.10.1/versions/0.2.0/nochatreports-neoforge-2.10.1.jar"
+              ],
+              "fileSize": 298000,
+              "env": {
+                "client": "required",
+                "server": "required"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visuals",
+      "name": "Visuals & Atmosphere",
+      "description": "Optional shaders with Flywheel compat, connected textures, mob animations, and weather particles.",
+      "categories": [
+        {
+          "id": "visuals-shaders",
+          "name": "Shaders & Lighting",
+          "description": "Iris shaders (with Create Flywheel GPU-instancing bridge) and dynamic lighting.",
+          "items": [
+            {
+              "id": "iris-shaders",
+              "name": "Iris Shaders",
+              "description": "Sodium shader loader for NeoForge (silently bundles Flywheel-Iris compat for Create FPS).",
+              "addonType": "mod",
+              "defaultSelected": false,
+              "files": [
+                {
+                  "path": "mods/iris-neoforge-1.8.5+mc1.21.1.jar",
+                  "hashes": {
+                    "sha1": "63c525ccbd49104f7d2dc1d4e182fd9486eb4f60",
+                    "sha512": "0748b030013001d503f3601b753bcf41301ff2f8b70a3aac75b3df9be5f86b011f0a8d1366b49f4850959d0425708953c365d2615911eed047f72a2a6b759ffe"
+                  },
+                  "downloads": [
+                    "https://cdn.modrinth.com/data/iris-neoforge-1.8.5+mc1.21.1/versions/0.2.0/iris-neoforge-1.8.5+mc1.21.1.jar"
+                  ],
+                  "fileSize": 1960000,
+                  "env": {
+                    "client": "optional",
+                    "server": "unsupported"
+                  }
+                },
+                {
+                  "path": "mods/colorwheel-neoforge-1.21.1.jar",
+                  "hashes": {
+                    "sha1": "2b8a67b2096c6758cc095a15418153be2798d76d",
+                    "sha512": "28e869024ad7d775cba460887cb9399fb2e8caf4f56c8b7c4f78eea72c98266f50fb25aecfd9f2b56be73cdf5532eac171ace56ba9a75c71070f81cacb6c8b21"
+                  },
+                  "downloads": [
+                    "https://cdn.modrinth.com/data/colorwheel-neoforge-1.21.1/versions/0.2.0/colorwheel-neoforge-1.21.1.jar"
+                  ],
+                  "fileSize": 485000,
+                  "env": {
+                    "client": "optional",
+                    "server": "unsupported"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "complementary-shaders",
+              "name": "Complementary Shaders",
+              "description": "Vanilla-faithful lighting and reflections; requires Iris Shaders.",
+              "addonType": "shaderpack",
+              "defaultSelected": false,
+              "requires": [
+                "iris-shaders"
+              ],
+              "files": [
+                {
+                  "path": "shaderpacks/ComplementaryReimagined_r5.3.zip",
+                  "hashes": {
+                    "sha1": "5a60e52c2b1762638ff98554ffe1cfe78f8cfb54",
+                    "sha512": "18ba9e462cd84018959d0c9c9c58b4f3e341d3a7cbf0f53533cf5934dbd4e7cee1045be0d4fc73474006fea9141d7c73e13f7abd8c0bf7f00879b512d37e0bae"
+                  },
+                  "downloads": [
+                    "https://cdn.modrinth.com/data/ComplementaryReimagined_r5.3/versions/0.2.0/ComplementaryReimagined_r5.3.zip"
+                  ],
+                  "fileSize": 428000,
+                  "env": {
+                    "client": "optional",
+                    "server": "unsupported"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "lamb-dynamic-lights",
+              "name": "Lamb Dynamic Lights",
+              "description": "Dynamic lighting from held torches, lanterns, and items.",
+              "addonType": "mod",
+              "defaultSelected": true,
+              "files": [
+                {
+                  "path": "mods/lambdynamiclights-neoforge-1.21.1.jar",
+                  "hashes": {
+                    "sha1": "36ef68ce4e1674f7c2e2f51aee0473ecb69bd6cf",
+                    "sha512": "6a3eaf36a68ea0fe3275897c0a26aefe93a59f57ea320b5d0a66a95db4006ba0a6c1dbd316ec1ef0fb433bc934a55e2d446d0ddae7d5a927e285262967d8b7e7"
+                  },
+                  "downloads": [
+                    "https://cdn.modrinth.com/data/lambdynamiclights-neoforge-1.21.1/versions/0.2.0/lambdynamiclights-neoforge-1.21.1.jar"
+                  ],
+                  "fileSize": 420000,
+                  "env": {
+                    "client": "optional",
+                    "server": "unsupported"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "torches-reimagined",
+              "name": "Torches Reimagined",
+              "description": "3D torch models and warm flame detailing.",
+              "addonType": "resourcepack",
+              "defaultSelected": true,
+              "files": [
+                {
+                  "path": "resourcepacks/TorchesReimagined.zip",
+                  "hashes": {
+                    "sha1": "9b1de737edab25e7cb3d2f815ee6f752f2c4a2e6",
+                    "sha512": "059a1b672435577070102434abcc19df1ee43639dea6fab5adc481f2c3d4bbd1ed79608a277c6fa72fe93018589b9a1eec1d21fb3d43de36b3d719fd9bcf6b3e"
+                  },
+                  "downloads": [
+                    "https://cdn.modrinth.com/data/TorchesReimagined/versions/0.2.0/TorchesReimagined.zip"
+                  ],
+                  "fileSize": 280000,
+                  "env": {
+                    "client": "optional",
+                    "server": "unsupported"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "visuals-entities",
+          "name": "Entities & World Polish",
+          "description": "Connected factory glass and expressive entity animations.",
+          "items": [
+            {
+              "id": "continuity",
+              "name": "Continuity",
+              "description": "Connected glass and block textures powered by Sodium.",
+              "addonType": "mod",
+              "defaultSelected": true,
+              "files": [
+                {
+                  "path": "mods/continuity-neoforge-3.0.0+1.21.1.jar",
+                  "hashes": {
+                    "sha1": "6e94ab431e6b61f1ea424f3d3aca0c8606f49009",
+                    "sha512": "f7f4758006647ba3c5f7bcb5ef24534c4750a48d00de7d9308546a316e1203384eb09a567fb8d9f53d1cfa0f3740eb0f2c4964a21164b7ea2b65e45ed328459c"
+                  },
+                  "downloads": [
+                    "https://cdn.modrinth.com/data/continuity-neoforge-3.0.0+1.21.1/versions/0.2.0/continuity-neoforge-3.0.0+1.21.1.jar"
+                  ],
+                  "fileSize": 365000,
+                  "env": {
+                    "client": "optional",
+                    "server": "unsupported"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fresh-animations",
+              "name": "Fresh Animations",
+              "description": "Custom mob animations (silently bundles EMF + ETF).",
+              "addonType": "resourcepack",
+              "defaultSelected": true,
+              "files": [
+                {
+                  "path": "mods/entity_model_features_neoforge_1.21.1.jar",
+                  "hashes": {
+                    "sha1": "218bba4940535a5085e7db26fc57945e8d595e16",
+                    "sha512": "3d95518e051c702b7a13f1f22427b3b466b1c16e6502cfba8257a53623871aed42ee9e38e857cee4b334a7f06a291aad0ef64984d44a934c2a40986405f72b98"
+                  },
+                  "downloads": [
+                    "https://cdn.modrinth.com/data/entity_model_features_neoforge_1.21.1/versions/0.2.0/entity_model_features_neoforge_1.21.1.jar"
+                  ],
+                  "fileSize": 518000,
+                  "env": {
+                    "client": "optional",
+                    "server": "unsupported"
+                  }
+                },
+                {
+                  "path": "mods/entity_texture_features_neoforge_1.21.1.jar",
+                  "hashes": {
+                    "sha1": "35655d1a8a11994a99d8c03f824876c0cdbfa874",
+                    "sha512": "97cbe3a896f6508b58e123218c5b07f84609fd33963c294fb19deb92d105fc3c40b953c60268a75619c94ddf4719e1764928f30b3363f32a86411b30ce477f5c"
+                  },
+                  "downloads": [
+                    "https://cdn.modrinth.com/data/entity_texture_features_neoforge_1.21.1/versions/0.2.0/entity_texture_features_neoforge_1.21.1.jar"
+                  ],
+                  "fileSize": 650000,
+                  "env": {
+                    "client": "optional",
+                    "server": "unsupported"
+                  }
+                },
+                {
+                  "path": "resourcepacks/FreshAnimations_v1.9.3.zip",
+                  "hashes": {
+                    "sha1": "ebd59f9b99a03851c64508b3b3f418776512a839",
+                    "sha512": "4db388ea0d477217111d108f8a67f56b90cabd6965768118e9bbafeb2d2620de1683e3716f25d7fdde3567f3c7c5881cefb211809a3cbfed89be69541af3a9f9"
+                  },
+                  "downloads": [
+                    "https://cdn.modrinth.com/data/FreshAnimations_v1.9.3/versions/0.2.0/FreshAnimations_v1.9.3.zip"
+                  ],
+                  "fileSize": 1240000,
+                  "env": {
+                    "client": "optional",
+                    "server": "unsupported"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fresh-animations-extension",
+              "name": "Fresh Animations: Extension",
+              "description": "Extra animated mobs and variants; requires Fresh Animations.",
+              "addonType": "resourcepack",
+              "defaultSelected": true,
+              "requires": [
+                "fresh-animations"
+              ],
+              "files": [
+                {
+                  "path": "resourcepacks/FreshAnimations_Extensions_v1.4.zip",
+                  "hashes": {
+                    "sha1": "981bc5c2b3f33af8074c5ed7572fdeb5d98cd567",
+                    "sha512": "f8e82ead4cc8f4371c11bfab5be2daf3dde0bdbb07c48f743869fc3a4a70dbf3d314c3e4942ec644292f8cbfe7d5ca02a4a29c11ab68b0c47db69e72a61f81cb"
+                  },
+                  "downloads": [
+                    "https://cdn.modrinth.com/data/FreshAnimations_Extensions_v1.4/versions/0.2.0/FreshAnimations_Extensions_v1.4.zip"
+                  ],
+                  "fileSize": 520000,
+                  "env": {
+                    "client": "optional",
+                    "server": "unsupported"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "visuals-particles",
+          "name": "Particles & Weather",
+          "description": "3D rain streaks, splashes, and physical particle interactions.",
+          "items": [
+            {
+              "id": "particle-rain",
+              "name": "Particle Rain Mod",
+              "description": "Replaces flat rain sheets with 3D weather particles.",
+              "addonType": "mod",
+              "defaultSelected": true,
+              "files": [
+                {
+                  "path": "mods/particlerain-neoforge-3.0.6+1.21.1.jar",
+                  "hashes": {
+                    "sha1": "8b284b064778d03fcdbc9ee799773b9fca3b3169",
+                    "sha512": "8be439bee4a1efeb65aa88fe9ff98e71780f2b5c53fb129e200ae03d8abc72b01f2dcad761f3281e86e8afda65748bc99c48166c1e0aa49b79fd1af306f3bf57"
+                  },
+                  "downloads": [
+                    "https://cdn.modrinth.com/data/particlerain-neoforge-3.0.6+1.21.1/versions/0.2.0/particlerain-neoforge-3.0.6+1.21.1.jar"
+                  ],
+                  "fileSize": 248000,
+                  "env": {
+                    "client": "optional",
+                    "server": "unsupported"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "particular-reforge",
+              "name": "Particular Reforge",
+              "description": "Adds waterfall sprays, falling leaves, and ambient sparks.",
+              "addonType": "mod",
+              "defaultSelected": false,
+              "files": [
+                {
+                  "path": "mods/particular-reforge-neoforge-1.21.1.jar",
+                  "hashes": {
+                    "sha1": "b5c1a5e9e08d1c2df487be85c194fbb572850e97",
+                    "sha512": "a51f7e7d9836ff3b96bf166006feea871ec7813ce9b5b65e10edb483e3a60904c8b419f1b4d695968b80319a68906a5374c3b12ef57094aa38ddd2c1ce2afb56"
+                  },
+                  "downloads": [
+                    "https://cdn.modrinth.com/data/particular-reforge-neoforge-1.21.1/versions/0.2.0/particular-reforge-neoforge-1.21.1.jar"
+                  ],
+                  "fileSize": 315000,
+                  "env": {
+                    "client": "optional",
+                    "server": "unsupported"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "particle-interactions",
+              "name": "Particle Interactions",
+              "description": "Physical collision and movement interactions for particles.",
+              "addonType": "mod",
+              "defaultSelected": false,
+              "files": [
+                {
+                  "path": "mods/particle-interactions-neoforge-1.21.1.jar",
+                  "hashes": {
+                    "sha1": "51580db01a60a4ed4f390676189f97fd8f3312d6",
+                    "sha512": "54f508dd40d1a4f9c120719a0cc7e204ddd73f66730312e3b22df34d580d236b5c5d043706e956bcc96c7b235e4c12135ca156147746e593e3ce6bd157c97352"
+                  },
+                  "downloads": [
+                    "https://cdn.modrinth.com/data/particle-interactions-neoforge-1.21.1/versions/0.2.0/particle-interactions-neoforge-1.21.1.jar"
+                  ],
+                  "fileSize": 190000,
+                  "env": {
+                    "client": "optional",
+                    "server": "unsupported"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "name": "Audio & Soundscape",
+      "description": "Workshop reverb, material footsteps, rain impacts, and mutually exclusive ambient engines.",
+      "items": [
+        {
+          "id": "sound-physics-remastered",
+          "name": "Sound Physics Remastered",
+          "description": "Realistic acoustic reverb and sound occlusion inside brass workshops.",
+          "addonType": "mod",
+          "defaultSelected": true,
+          "files": [
+            {
+              "path": "mods/sound-physics-remastered-neoforge-1.4.8.jar",
+              "hashes": {
+                "sha1": "05e7538fb424c4c21515711626ec77a900553974",
+                "sha512": "5e9efe409ef894239f84f05a8f27013f2776d92dad8aebaedd0af1d2186c7eb3a7849701f22a9171c4be32f2bb6e2553170b8ba582d564ea469ce5a99f014245"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/sound-physics-remastered-neoforge-1.4.8/versions/0.2.0/sound-physics-remastered-neoforge-1.4.8.jar"
+              ],
+              "fileSize": 390000,
+              "env": {
+                "client": "optional",
+                "server": "optional"
+              }
+            }
+          ]
+        },
+        {
+          "id": "presence-footsteps",
+          "name": "Presence Footsteps",
+          "description": "Material-aware footsteps across brass, stone, and catwalks.",
+          "addonType": "mod",
+          "defaultSelected": true,
+          "files": [
+            {
+              "path": "mods/PresenceFootsteps-neoforge-1.10.2+1.21.1.jar",
+              "hashes": {
+                "sha1": "4c2298dc2ab2ecc7d064f5cbdb1d8132cbc28d30",
+                "sha512": "2f8863e727feb535bd2a4f8d054ea61347f1cdc7ddf86775961cf9061cf06d810d85638f65ccdabff4dfff73c6f7b120297f06d370a2193a4202edaa7193d869"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/PresenceFootsteps-neoforge-1.10.2+1.21.1/versions/0.2.0/PresenceFootsteps-neoforge-1.10.2+1.21.1.jar"
+              ],
+              "fileSize": 3840000,
+              "env": {
+                "client": "optional",
+                "server": "unsupported"
+              }
+            }
+          ]
+        },
+        {
+          "id": "drip-sounds",
+          "name": "Drip Sounds",
+          "description": "Audio feedback for dripping water and industrial leaks.",
+          "addonType": "resourcepack",
+          "defaultSelected": true,
+          "files": [
+            {
+              "path": "mods/dripsounds-neoforge-0.5.1.jar",
+              "hashes": {
+                "sha1": "2d9e350fce8f5459ee781e70d2cd5e58a8e1916e",
+                "sha512": "bf295dcf8cd9915338bee6efe50b2bd346a2c4dd4897dfc448bc8f851fd0988aed18130a45c64b40cd462aa2c256cf3a2c69e1deb2845cb5dccae7d81443945a"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/dripsounds-neoforge-0.5.1/versions/0.2.0/dripsounds-neoforge-0.5.1.jar"
+              ],
+              "fileSize": 96000,
+              "env": {
+                "client": "optional",
+                "server": "unsupported"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cool-rain",
+          "name": "Cool Rain",
+          "description": "Surface-specific rain pitter-patter on copper roofs, glass, and stone.",
+          "addonType": "mod",
+          "defaultSelected": true,
+          "files": [
+            {
+              "path": "mods/coolrain-neoforge-1.2.0.jar",
+              "hashes": {
+                "sha1": "7fb45543b13a5b07ab8e696f9b1b6a532e6cec7c",
+                "sha512": "456cf64088157d71a024f6c56d7db3f8b29e5c362b6cf161bdfb3cae36666d7ca81bf06637c2687ac1079b359be6e1d71bd9309528d8b465586c2f73c72b7fe5"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/coolrain-neoforge-1.2.0/versions/0.2.0/coolrain-neoforge-1.2.0.jar"
+              ],
+              "fileSize": 278000,
+              "env": {
+                "client": "optional",
+                "server": "unsupported"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gentler-weather-sounds",
+          "name": "Gentler Weather Sounds",
+          "description": "Softens harsh vanilla thunder and storm audio.",
+          "addonType": "resourcepack",
+          "defaultSelected": false,
+          "files": [
+            {
+              "path": "resourcepacks/GentlerWeatherSounds.zip",
+              "hashes": {
+                "sha1": "0925800ec34d4cbbcb3eb0e5681f28825463517f",
+                "sha512": "79b55e34a7ea7de146f8aa2e870a9e7d7ab98cb9cae56f15a3fe562a57d8b1afb67f3071d30e609f593e7461b931941acbc305d6d36876d516bbb358823ba07c"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/GentlerWeatherSounds/versions/0.2.0/GentlerWeatherSounds.zip"
+              ],
+              "fileSize": 190000,
+              "env": {
+                "client": "optional",
+                "server": "unsupported"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ambient-sounds",
+          "name": "AmbientSounds",
+          "description": "Rich biome and wind soundscapes (bundles CreativeCore; exclusive with Atmosphere).",
+          "addonType": "mod",
+          "exclusiveGroup": "ambient-soundscape",
+          "defaultSelected": true,
+          "files": [
+            {
+              "path": "mods/CreativeCore_NEOFORGE_v2.12.24_mc1.21.1.jar",
+              "hashes": {
+                "sha1": "13fed14c3008d50131e4e08a03f4f118faf1932e",
+                "sha512": "675366dca19734ef7896e77fe5ffc247122abae0ae05ca50f8082131e3d5541a5c5a34097445b3416bd657610e5905a9e5217253e06bec28c90e00ed223c5b0a"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/CreativeCore_NEOFORGE_v2.12.24_mc1.21.1/versions/0.2.0/CreativeCore_NEOFORGE_v2.12.24_mc1.21.1.jar"
+              ],
+              "fileSize": 1130000,
+              "env": {
+                "client": "optional",
+                "server": "unsupported"
+              }
+            },
+            {
+              "path": "mods/AmbientSounds_NEOFORGE_v6.1.4_mc1.21.1.jar",
+              "hashes": {
+                "sha1": "3d40423db9049f9a120caa398f593a82ed306c76",
+                "sha512": "98aedab6764de1a795ff737a03edd7794649aa7a68d40bbdda7f9af7a7eb92d8f34349cc2431669f3cf94d2d502ee7b5a9dca6e44ba0859c05237ab5cb4f0d3a"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/AmbientSounds_NEOFORGE_v6.1.4_mc1.21.1/versions/0.2.0/AmbientSounds_NEOFORGE_v6.1.4_mc1.21.1.jar"
+              ],
+              "fileSize": 2900000,
+              "env": {
+                "client": "optional",
+                "server": "unsupported"
+              }
+            }
+          ]
+        },
+        {
+          "id": "atmosphere",
+          "name": "Atmosphere",
+          "description": "Lightweight environmental soundscape alternative (exclusive with AmbientSounds).",
+          "addonType": "mod",
+          "exclusiveGroup": "ambient-soundscape",
+          "defaultSelected": false,
+          "files": [
+            {
+              "path": "mods/atmosphere-neoforge-1.21.1.jar",
+              "hashes": {
+                "sha1": "36dac47049dd63954af9d1f906a7ddc057498a23",
+                "sha512": "e5157c4c68bae96da6fd45bf25033495763d389b8eb46823d90e4dc6771ea44afc0386b63af3bd72c32a8ed73e775d2ca6ffa82632d324f9d913b3c30be9d90e"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/atmosphere-neoforge-1.21.1/versions/0.2.0/atmosphere-neoforge-1.21.1.jar"
+              ],
+              "fileSize": 945000,
+              "env": {
+                "client": "optional",
+                "server": "unsupported"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "utility",
+      "name": "UI, Controls & Utility",
+      "description": "Diegetic menus, gamepad support, and inventory QoL utilities.",
+      "items": [
+        {
+          "id": "immersive-interfaces",
+          "name": "Immersive Interfaces",
+          "description": "Styled diegetic GUI frames for inventories and benches.",
+          "addonType": "resourcepack",
+          "defaultSelected": true,
+          "files": [
+            {
+              "path": "resourcepacks/ImmersiveInterfaces.zip",
+              "hashes": {
+                "sha1": "267e9e88784bcefeca17783a2c7850935daf1909",
+                "sha512": "47e74f65b1a541f1d8d6f55d4f76837fb347fa2bf3bb33b3e8a49a33b66e38f7f9671d129949facb19b32daeee5f980e810328f3746d966fed59e45d32fb7c9e"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/ImmersiveInterfaces/versions/0.2.0/ImmersiveInterfaces.zip"
+              ],
+              "fileSize": 620000,
+              "env": {
+                "client": "optional",
+                "server": "unsupported"
+              }
+            }
+          ]
+        },
+        {
+          "id": "controlify",
+          "name": "Controlify",
+          "description": "Native Xbox/PlayStation/Steam Deck gamepad support.",
+          "addonType": "mod",
+          "defaultSelected": false,
+          "files": [
+            {
+              "path": "mods/Controlify-2.0.0+1.21.1-neoforge.jar",
+              "hashes": {
+                "sha1": "a3d87c1868a8315a98cba12fca0a27a74e3df68e",
+                "sha512": "701107e0e2b2a5be4fac051adc1a13ae52466902da2f432a942f07e884b15703a88095f421e00c2352e13c7c5157501a8828092684d60101c39447359713dd85"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/Controlify-2.0.0+1.21.1-neoforge/versions/0.2.0/Controlify-2.0.0+1.21.1-neoforge.jar"
+              ],
+              "fileSize": 2340000,
+              "env": {
+                "client": "optional",
+                "server": "unsupported"
+              }
+            }
+          ]
+        },
+        {
+          "id": "client-sort",
+          "name": "Client Sort",
+          "description": "One-click chest and inventory sorting (silently bundles Cloth Config API).",
+          "addonType": "mod",
+          "defaultSelected": true,
+          "files": [
+            {
+              "path": "mods/cloth-config-15.0.140-neoforge.jar",
+              "hashes": {
+                "sha1": "debca104cc6baa4b5092f4fbaf1a13b0712a4a29",
+                "sha512": "6d2597e4581e4fa20e754b5595254d8940232581d734f1aa28affaa7fadf2e164af07616dd5dd960a678edbca16b081e95bd15df121b40314f141d7c055f1492"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/cloth-config-15.0.140-neoforge/versions/0.2.0/cloth-config-15.0.140-neoforge.jar"
+              ],
+              "fileSize": 1150000,
+              "env": {
+                "client": "optional",
+                "server": "unsupported"
+              }
+            },
+            {
+              "path": "mods/clientsort-neoforge-1.3.0.jar",
+              "hashes": {
+                "sha1": "c612e40b26e20d2e53fc3b82f101ce4ad91c0306",
+                "sha512": "1a6e5b59bf685f9b72809fca6db66969a8d19a1b02fadb9c334755a73f447610dca4fe49bd2c39ed1501456d42ef2be04f884a923523702ce238c9a8095574a9"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/clientsort-neoforge-1.3.0/versions/0.2.0/clientsort-neoforge-1.3.0.jar"
+              ],
+              "fileSize": 218000,
+              "env": {
+                "client": "optional",
+                "server": "unsupported"
+              }
+            }
+          ]
+        },
+        {
+          "id": "easy-shulker-boxes",
+          "name": "Easy Shulker Boxes",
+          "description": "Peek and quick-transfer shulker boxes directly in inventory.",
+          "addonType": "mod",
+          "defaultSelected": true,
+          "files": [
+            {
+              "path": "mods/easy-shulker-boxes-neoforge-1.21.1.jar",
+              "hashes": {
+                "sha1": "58e6d04397dc758d7917069b00b1fefc7c08661e",
+                "sha512": "d4ed31435d1aaaee57c4888c1e783d6a3f327a98bafbc643289cbd56ad68d22cf0202b4e10d85d5b10bbdd1a1a5f792a4c1a25b9d99ebdb72f5f1e7c80126eec"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/easy-shulker-boxes-neoforge-1.21.1/versions/0.2.0/easy-shulker-boxes-neoforge-1.21.1.jar"
+              ],
+              "fileSize": 184000,
+              "env": {
+                "client": "optional",
+                "server": "optional"
+              }
+            }
+          ]
+        },
+        {
+          "id": "convenient-effects",
+          "name": "Convenient Effects",
+          "description": "Compact status effect HUD (silently bundles Puzzles Lib).",
+          "addonType": "mod",
+          "defaultSelected": true,
+          "files": [
+            {
+              "path": "mods/PuzzlesLib-v21.1.28-1.21.1-NeoForge.jar",
+              "hashes": {
+                "sha1": "990f365e4f36e2c92e46f1fbf8ea0860ba8f8192",
+                "sha512": "ca7b709d9e262f377bd8190b61c012fe876d1be4af5f2fd2b562798105006cb93b752fb9cb7202d5c8d3af3d44b41f253997c02d70ab71294c262ead4447c8ac"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/PuzzlesLib-v21.1.28-1.21.1-NeoForge/versions/0.2.0/PuzzlesLib-v21.1.28-1.21.1-NeoForge.jar"
+              ],
+              "fileSize": 1660000,
+              "env": {
+                "client": "optional",
+                "server": "unsupported"
+              }
+            },
+            {
+              "path": "mods/ConvenientEffects-v21.1.0-1.21.1-NeoForge.jar",
+              "hashes": {
+                "sha1": "099ccaf063354b93398f5079b51b53d080dee5b9",
+                "sha512": "8bcc3c5de15a6d944c8a4e315d1d35c47f6abe09f42a6129b7d828b94f6cb7cde69e66cfbd9741c182f6f35d1fa94477bc498b6055bada3a9d90b7cb6171ecaa"
+              },
+              "downloads": [
+                "https://cdn.modrinth.com/data/ConvenientEffects-v21.1.0-1.21.1-NeoForge/versions/0.2.0/ConvenientEffects-v21.1.0-1.21.1-NeoForge.jar"
+              ],
+              "fileSize": 232000,
+              "env": {
+                "client": "optional",
+                "server": "unsupported"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cautions": [
+    {
+      "id": "rain-ripple-overlap",
+      "items": [
+        "particle-rain",
+        "particular-reforge"
+      ],
+      "title": "Rain Ripple Overlap",
+      "message": "Both Particle Rain and Particular Reforge draw rain ripples on water. Disable rain ripples in Particular config to avoid double-rendering."
+    },
+    {
+      "id": "rain-audio-overlap",
+      "items": [
+        "cool-rain",
+        "gentler-weather-sounds"
+      ],
+      "title": "Weather Audio Mix",
+      "message": "Cool Rain surface impacts may override Gentler Weather Sounds during storms. Tune weather sliders in audio settings."
+    }
+  ],
+  "serverSideSummary": [
+    "Squaremap",
+    "Simple Graves",
+    "Create: Structures"
+  ]
+}

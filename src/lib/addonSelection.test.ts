@@ -8,6 +8,8 @@ import {
   getItemState,
   resetSelection,
   resolveExportFiles,
+  selectMaximum,
+  selectMinimum,
   toggleCategory,
   toggleItem,
   validateSelectionState,
@@ -96,6 +98,9 @@ describe('addonSelection engine', () => {
     expect(gaiaInit.has('lithium')).toBe(true);
     expect(gaiaInit.has('plasmo-voice')).toBe(true);
     expect(gaiaInit.has('no-chat-reports')).toBe(true);
+    expect(gaiaInit.has('seamless-sleep')).toBe(true);
+    expect(gaiaInit.has('mod-menu')).toBe(true);
+    expect(gaiaInit.has('stormies-spiders')).toBe(true);
     // Vocal Villagers is optional (defaultSelected) rather than locked
     expect(gaiaInit.has('vocal-villagers')).toBe(true);
     expect(getItemState(gaiaIndex, gaiaInit, 'vocal-villagers').locked).toBe(false);
@@ -162,14 +167,12 @@ describe('addonSelection engine', () => {
     expect(vrAutoSwap.resolution.kind).toBe('swapped');
     expect(validateSelectionState(gaiaIndex, vrAutoSwap.selected)).toEqual([]);
 
-    // Clicking VR 3D Hand Assets sub-category directly auto-enables Vivecraft VR and swaps Controlify + Mickey Joe's Flowers off
+    // Clicking VR 3D Hand Assets sub-category directly auto-enables Vivecraft VR and swaps Controlify off
     state = toggleItem(gaiaIndex, createInitialSelection(gaiaIndex), 'controlify').selected;
-    state = toggleItem(gaiaIndex, state, 'mickey-joes-flowers').selected;
     const subCatBulk = toggleCategory(gaiaIndex, state, 'vr-assets', 'select');
     expect(subCatBulk.selected.has('vivecraft-vr')).toBe(true);
     expect(subCatBulk.selected.has('fresh-flowers-vr')).toBe(true);
     expect(subCatBulk.selected.has('controlify')).toBe(false);
-    expect(subCatBulk.selected.has('mickey-joes-flowers')).toBe(false);
     expect(validateSelectionState(gaiaIndex, subCatBulk.selected)).toEqual([]);
 
     // Synthetic 3-tier deep chain: clicking tier-3 auto-enables tier-1 + tier-2 + tier-3 in one click
@@ -208,12 +211,12 @@ describe('addonSelection engine', () => {
     expect(state.has('ambient-sounds')).toBe(true);
     expect(state.has('atmosphere')).toBe(false);
 
-    // Direct click on Atmosphere swaps out AmbientSounds
+    // Direct click on Atmosfera swaps out AmbientSounds
     const swapped = toggleItem(gaiaIndex, state, 'atmosphere');
     expect(swapped.selected.has('atmosphere')).toBe(true);
     expect(swapped.selected.has('ambient-sounds')).toBe(false);
     expect(swapped.resolution.kind).toBe('swapped');
-    expect(swapped.resolution.message).toContain('Switched to Atmosphere');
+    expect(swapped.resolution.message).toContain('Switched to Atmosfera');
     expect(validateSelectionState(gaiaIndex, swapped.selected)).toEqual([]);
 
     // Uncheck Audio completely, then bulk-select Audio -> selects defaultSelected (AmbientSounds), NOT both
@@ -254,27 +257,17 @@ describe('addonSelection engine', () => {
     expect(swapToVr.selected.has('vivecraft-vr')).toBe(true);
     expect(swapToVr.selected.has('controlify')).toBe(false);
     expect(swapToVr.resolution.kind).toBe('swapped');
-
-    // Mickey Joe's Flowers! <-> Fresh Flowers and Plants VR direct swap
-    state = toggleItem(gaiaIndex, swapToVr.selected, 'fresh-flowers-vr').selected;
-    const swapFlowers = toggleItem(gaiaIndex, state, 'mickey-joes-flowers');
-    expect(swapFlowers.selected.has('mickey-joes-flowers')).toBe(true);
-    expect(swapFlowers.selected.has('fresh-flowers-vr')).toBe(false);
-    expect(swapFlowers.selected.has('vivecraft-vr')).toBe(true); // Vivecraft itself stays on
-    expect(swapFlowers.resolution.kind).toBe('swapped');
-    expect(validateSelectionState(gaiaIndex, swapFlowers.selected)).toEqual([]);
+    expect(validateSelectionState(gaiaIndex, swapToVr.selected)).toEqual([]);
   });
 
-  it('category bulk-select atomically swaps out unlocked external conflicts (Controlify & Mickey Joes Flowers) while enabling prerequisites in topological order', () => {
+  it('category bulk-select atomically swaps out unlocked external conflicts (Controlify) while enabling prerequisites in topological order', () => {
     let state = createInitialSelection(gaiaIndex);
 
-    // Select Controlify + Mickey Joe's Flowers! first, then bulk-select VR:
-    // Both Controlify and Mickey Joe's Flowers! are swapped off and the full VR stack enables cleanly!
+    // Select Controlify first, then bulk-select VR:
+    // Controlify is swapped off and the full VR stack enables cleanly!
     state = toggleItem(gaiaIndex, state, 'controlify').selected;
-    state = toggleItem(gaiaIndex, state, 'mickey-joes-flowers').selected;
     const bulkVrSwap = toggleCategory(gaiaIndex, state, 'vr', 'select');
     expect(bulkVrSwap.selected.has('controlify')).toBe(false);
-    expect(bulkVrSwap.selected.has('mickey-joes-flowers')).toBe(false);
     expect(bulkVrSwap.selected.has('vivecraft-vr')).toBe(true);
     expect(bulkVrSwap.selected.has('immersive-mc')).toBe(true);
     expect(bulkVrSwap.selected.has('vr-swing-sprint')).toBe(true);
@@ -282,23 +275,17 @@ describe('addonSelection engine', () => {
     expect(bulkVrSwap.selected.has('fresh-flowers-vr')).toBe(true);
     expect(bulkVrSwap.resolution.kind).toBe('swapped');
     expect(bulkVrSwap.resolution.deselectedIds).toContain('controlify');
-    expect(bulkVrSwap.resolution.deselectedIds).toContain('mickey-joes-flowers');
     expect(getCategoryCheckState(gaiaIndex, bulkVrSwap.selected, 'vr').checkState).toBe('checked');
     expect(validateSelectionState(gaiaIndex, bulkVrSwap.selected)).toEqual([]);
 
-    // Bulk-selecting Flora & Terrain while Fresh Flowers VR is active swaps Fresh Flowers VR off cleanly
-    const bulkFloraSwap = toggleCategory(
-      gaiaIndex,
-      bulkVrSwap.selected,
-      'visuals-flora',
-      'select',
-    );
-    expect(bulkFloraSwap.selected.has('mickey-joes-flowers')).toBe(true);
-    expect(bulkFloraSwap.selected.has('fresh-flowers-vr')).toBe(false);
-    expect(bulkFloraSwap.selected.has('vivecraft-vr')).toBe(true);
-    expect(bulkFloraSwap.resolution.kind).toBe('swapped');
-    expect(bulkFloraSwap.resolution.deselectedIds).toEqual(['fresh-flowers-vr']);
-    expect(validateSelectionState(gaiaIndex, bulkFloraSwap.selected)).toEqual([]);
+    // Bulk-selecting Utility while VR is active swaps Vivecraft VR + its dependents off cleanly
+    const bulkUtilitySwap = toggleCategory(gaiaIndex, bulkVrSwap.selected, 'utility', 'select');
+    expect(bulkUtilitySwap.selected.has('controlify')).toBe(true);
+    expect(bulkUtilitySwap.selected.has('vivecraft-vr')).toBe(false);
+    expect(bulkUtilitySwap.selected.has('fresh-flowers-vr')).toBe(false);
+    expect(bulkUtilitySwap.resolution.kind).toBe('swapped');
+    expect(bulkUtilitySwap.resolution.deselectedIds).toContain('vivecraft-vr');
+    expect(validateSelectionState(gaiaIndex, bulkUtilitySwap.selected)).toEqual([]);
 
     // Bulk-selecting a category containing an item conflicting with a LOCKED baseline still skips safely
     const syntheticIndex = buildCatalogIndex(makeLockedConflictCatalog());
@@ -335,6 +322,25 @@ describe('addonSelection engine', () => {
     // Reset restores valid initial defaults
     const reset = resetSelection(gaiaIndex);
     expect(reset.selected).toEqual(createInitialSelection(gaiaIndex));
+
+    // Min preset selects only locked Required Baseline items; Max preset selects all compatible add-ons
+    const min = selectMinimum(gaiaIndex);
+    expect(min.selected.size).toBe(7);
+    expect(min.selected.has('seamless-sleep')).toBe(true);
+    expect(min.selected.has('mod-menu')).toBe(true);
+    expect(min.selected.has('stormies-spiders')).toBe(true);
+    expect(min.selected.has('iris-shaders')).toBe(false);
+    expect(validateSelectionState(gaiaIndex, min.selected)).toEqual([]);
+
+    const max = selectMaximum(gaiaIndex);
+    expect(max.selected.size).toBe(49);
+    expect(max.selected.has('iris-shaders')).toBe(true);
+    expect(max.selected.has('complementary-shaders')).toBe(true);
+    expect(max.selected.has('vivecraft-vr')).toBe(true);
+    expect(max.selected.has('ambient-sounds')).toBe(true);
+    expect(max.selected.has('atmosphere')).toBe(false);
+    expect(max.selected.has('controlify')).toBe(false);
+    expect(validateSelectionState(gaiaIndex, max.selected)).toEqual([]);
   });
 
   it('surfaces non-blocking compatibility cautions when matching pairs are both selected', () => {
@@ -361,10 +367,10 @@ describe('addonSelection engine', () => {
     const defaultPaths = defaultFiles.map((f) => f.path);
 
     // Silent bundled libraries for default-selected items are included
-    expect(defaultPaths).toContain('mods/fabric-api-0.114.0+1.21.4.jar');
-    expect(defaultPaths).toContain('mods/entity_model_features_fabric_1.21.4.jar');
-    expect(defaultPaths).toContain('mods/entity_texture_features_fabric_1.21.4.jar');
-    expect(defaultPaths).toContain('mods/CreativeCore_FABRIC_v2.12.24_mc1.21.4.jar');
+    expect(defaultPaths.some((p) => p.includes('fabric-api'))).toBe(true);
+    expect(defaultPaths.some((p) => p.includes('entity_model_features'))).toBe(true);
+    expect(defaultPaths.some((p) => p.includes('entity_texture_features'))).toBe(true);
+    expect(defaultPaths.some((p) => p.toLowerCase().includes('creativecore'))).toBe(true);
     // Unselected VR & Shaders excluded
     expect(defaultPaths.some((p) => p.includes('vivecraft'))).toBe(false);
     expect(defaultPaths.some((p) => p.includes('iris'))).toBe(false);

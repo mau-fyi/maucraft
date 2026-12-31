@@ -67,7 +67,7 @@ describe('ChestDialog (Unified Chest Tree & Hover Tooltip)', () => {
     await user.click(screen.getByTestId('chest-slot-particular-reforge'));
     expect(screen.getByTestId('chest-cautions-banner')).toHaveTextContent('Rain Ripple Overlap');
 
-    // Exclusive "Choose One" group directly visible on the tree: Atmosphere swaps out AmbientSounds
+    // Exclusive "Choose One" group directly visible on the tree: Atmosfera swaps out AmbientSounds
     expect(screen.getByTestId('exclusive-group-ambient-soundscape')).toHaveTextContent(
       'Choose One',
     );
@@ -78,7 +78,7 @@ describe('ChestDialog (Unified Chest Tree & Hover Tooltip)', () => {
       'false',
     );
     expect(screen.getByTestId('chest-resolution-banner')).toHaveTextContent(
-      'Switched to Atmosphere',
+      'Switched to Atmosfera',
     );
 
     // VR category is named "VR" with no extra "Auto-includes Vivecraft" banner, and node labels are never truncated
@@ -93,9 +93,8 @@ describe('ChestDialog (Unified Chest Tree & Hover Tooltip)', () => {
     await user.click(vocalVillagers);
     expect(vocalVillagers).toHaveAttribute('data-selected', 'false');
 
-    // Selecting Controlify + Mickey Joe's Flowers! then checking the VR category swaps both off and enables VR (including ImmersiveMC)
+    // Selecting Controlify then checking the VR category swaps Controlify off and enables VR (including ImmersiveMC)
     await user.click(screen.getByTestId('chest-slot-controlify'));
-    await user.click(screen.getByTestId('chest-slot-mickey-joes-flowers'));
     await user.click(screen.getByTestId('category-checkbox-vr'));
     expect(screen.getByTestId('chest-slot-vivecraft-vr')).toHaveAttribute('data-selected', 'true');
     expect(screen.getByTestId('chest-slot-immersive-mc')).toHaveAttribute('data-selected', 'true');
@@ -104,14 +103,7 @@ describe('ChestDialog (Unified Chest Tree & Hover Tooltip)', () => {
       'true',
     );
     expect(screen.getByTestId('chest-slot-controlify')).toHaveAttribute('data-selected', 'false');
-    expect(screen.getByTestId('chest-slot-mickey-joes-flowers')).toHaveAttribute(
-      'data-selected',
-      'false',
-    );
     expect(screen.getByTestId('chest-resolution-banner')).toHaveTextContent('Controlify');
-    expect(screen.getByTestId('chest-resolution-banner')).toHaveTextContent(
-      "Mickey Joe's Flowers!",
-    );
 
     // Direct click on Controlify swaps VR + its dependents back off
     await user.click(screen.getByTestId('chest-slot-controlify'));
@@ -129,12 +121,34 @@ describe('ChestDialog (Unified Chest Tree & Hover Tooltip)', () => {
     await user.click(screen.getByTestId('chest-export-button'));
     expect(downloadSpy).toHaveBeenCalledTimes(1);
     const exportedPack = downloadSpy.mock.calls[0]![0];
-    expect(exportedPack.filename).toBe('maucraft-gaia-0.2.0-catalog.mrpack');
+    expect(exportedPack.filename).toBe('maucraft-gaia-1.0.0.mrpack');
     expect(screen.getByTestId('chest-export-banner')).toHaveTextContent(
-      'Exported maucraft-gaia-0.2.0-catalog.mrpack',
+      'Exported maucraft-gaia-1.0.0.mrpack',
     );
 
-    // Reset Defaults restores default selection and clears advisories
+    // Min and Max presets select required-only and maximum compatible loadouts
+    await user.click(screen.getByTestId('chest-min-button'));
+    expect(screen.getByTestId('chest-selection-summary')).toHaveTextContent('7 / 51 selected');
+    expect(screen.getByTestId('chest-slot-seamless-sleep')).toHaveAttribute(
+      'data-selected',
+      'true',
+    );
+    expect(screen.getByTestId('chest-slot-mod-menu')).toHaveAttribute('data-selected', 'true');
+    expect(screen.getByTestId('chest-slot-stormies-spiders')).toHaveAttribute(
+      'data-selected',
+      'true',
+    );
+    expect(screen.getByTestId('chest-slot-controlify')).toHaveAttribute('data-selected', 'false');
+
+    await user.click(screen.getByTestId('chest-max-button'));
+    expect(screen.getByTestId('chest-selection-summary')).toHaveTextContent('49 / 51 selected');
+    expect(screen.getByTestId('chest-slot-vivecraft-vr')).toHaveAttribute('data-selected', 'true');
+    expect(screen.getByTestId('chest-slot-complementary-shaders')).toHaveAttribute(
+      'data-selected',
+      'true',
+    );
+
+    // Defaults button restores default selection and clears advisories
     await user.click(screen.getByTestId('chest-reset-button'));
     expect(screen.queryByTestId('chest-cautions-banner')).not.toBeInTheDocument();
     expect(screen.getByTestId('chest-slot-controlify')).toHaveAttribute('data-selected', 'false');

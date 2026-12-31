@@ -857,6 +857,44 @@ export function resetSelection(index: CatalogIndex): SelectionTransitionResult {
   };
 }
 
+export function selectMinimum(index: CatalogIndex): SelectionTransitionResult {
+  const minimal = new Set<string>();
+  for (const id of index.itemOrder) {
+    if (index.itemsById.get(id)?.locked) {
+      minimal.add(id);
+    }
+  }
+  return {
+    selected: minimal,
+    resolution: {
+      kind: 'none',
+      selectedIds: Array.from(minimal),
+      deselectedIds: [],
+      skippedIds: [],
+      message: `Selected minimum required baseline (${minimal.size} add-ons).`,
+    },
+  };
+}
+
+export function selectMaximum(index: CatalogIndex): SelectionTransitionResult {
+  let state: SelectionState = createInitialSelection(index);
+  for (const rootCat of index.catalog.categories) {
+    const summary = getCategoryCheckState(index, state, rootCat.id);
+    if (summary.unlockedCount === 0) continue;
+    state = toggleCategory(index, state, rootCat.id, 'select').selected;
+  }
+  return {
+    selected: state,
+    resolution: {
+      kind: 'none',
+      selectedIds: Array.from(state),
+      deselectedIds: [],
+      skippedIds: [],
+      message: `Selected maximum compatible loadout (${state.size} add-ons).`,
+    },
+  };
+}
+
 export function getActiveCautions(
   index: CatalogIndex,
   selected: SelectionState,

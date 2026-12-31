@@ -32,7 +32,13 @@ export function buildModrinthIndex(index: CatalogIndex, selected: SelectionState
     );
   }
 
-  const files = resolveExportFiles(index, selected);
+  const files = resolveExportFiles(index, selected).map((file) => ({
+    ...file,
+    env: {
+      ...file.env,
+      client: 'required' as const,
+    },
+  }));
   const dependencies: Record<string, string> = {
     minecraft: index.catalog.dependencies.minecraft,
   };

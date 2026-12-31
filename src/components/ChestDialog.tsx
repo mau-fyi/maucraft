@@ -19,6 +19,8 @@ import {
   getItemState,
   resetSelection,
   resolveExportFiles,
+  selectMaximum,
+  selectMinimum,
   toggleCategory,
   toggleItem,
 } from '../lib/addonSelection';
@@ -650,6 +652,22 @@ export function ChestDialog({ world, catalog, onClose }: ChestDialogProps) {
     setExportNotice(null);
   }
 
+  function handleSelectMinimum() {
+    audio?.playUiClick();
+    const result = selectMinimum(index);
+    setSelected(result.selected);
+    setResolution(result.resolution);
+    setExportNotice(null);
+  }
+
+  function handleSelectMaximum() {
+    audio?.playUiClick();
+    const result = selectMaximum(index);
+    setSelected(result.selected);
+    setResolution(result.resolution);
+    setExportNotice(null);
+  }
+
   function handleReset() {
     audio?.playUiClick();
     const result = resetSelection(index);
@@ -796,14 +814,30 @@ export function ChestDialog({ world, catalog, onClose }: ChestDialogProps) {
             {selected.size} / {index.itemOrder.length} selected · {exportFiles.length} files
           </span>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              data-testid="chest-min-button"
+              onClick={handleSelectMinimum}
+              className="mc-chest-btn px-2.5 py-1.5 text-[11px] font-bold tracking-wider uppercase focus-visible:ring-4 focus-visible:ring-amber-300 focus-visible:outline-none"
+            >
+              Min
+            </button>
             <button
               type="button"
               data-testid="chest-reset-button"
               onClick={handleReset}
               className="mc-chest-btn px-2.5 py-1.5 text-[11px] font-bold tracking-wider uppercase focus-visible:ring-4 focus-visible:ring-amber-300 focus-visible:outline-none"
             >
-              Reset Defaults
+              Defaults
+            </button>
+            <button
+              type="button"
+              data-testid="chest-max-button"
+              onClick={handleSelectMaximum}
+              className="mc-chest-btn px-2.5 py-1.5 text-[11px] font-bold tracking-wider uppercase focus-visible:ring-4 focus-visible:ring-amber-300 focus-visible:outline-none"
+            >
+              Max
             </button>
             <button
               type="button"

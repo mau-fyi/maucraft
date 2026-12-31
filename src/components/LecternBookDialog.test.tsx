@@ -28,7 +28,7 @@ describe('LecternBookDialog', () => {
     await user.click(screen.getByTestId('book-next-page'));
     expect(screen.getByTestId('book-page-counter')).toHaveTextContent('Page 2 of 2');
     expect(page).toHaveTextContent('How to Join');
-    expect(page).toHaveTextContent('Minecraft 1.21.4');
+    expect(page).toHaveTextContent('Minecraft 1.21.1');
     expect(page).toHaveTextContent(/whitelisted/i);
     expect(page).toHaveTextContent(/Prism Launcher/i);
     expect(page).toHaveTextContent(/Add Instance/i);

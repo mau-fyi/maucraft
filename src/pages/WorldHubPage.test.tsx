@@ -60,7 +60,7 @@ describe('WorldHubPage stations', () => {
     await user.click(screen.getByTestId('station-lectern'));
     expect(screen.getByTestId('lectern-book-page')).toHaveTextContent('Welcome to Gaia');
     await user.click(screen.getByTestId('book-next-page'));
-    expect(screen.getByTestId('lectern-book-page')).toHaveTextContent('Minecraft 1.21.4');
+    expect(screen.getByTestId('lectern-book-page')).toHaveTextContent('Minecraft 1.21.1');
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
@@ -88,10 +88,10 @@ describe('WorldHubPage stations', () => {
     expect(screen.getByTestId('chest-advancement-tree')).toBeInTheDocument();
     expect(screen.getByTestId('chest-export-button')).toBeInTheDocument();
 
-    // Swap AmbientSounds -> Atmosphere directly in the unified chest tree
+    // Swap AmbientSounds -> Atmosfera directly in the unified chest tree
     await user.click(screen.getByTestId('chest-slot-atmosphere'));
     expect(screen.getByTestId('chest-resolution-banner')).toHaveTextContent(
-      'Switched to Atmosphere',
+      'Switched to Atmosfera',
     );
 
     await user.keyboard('{Escape}');

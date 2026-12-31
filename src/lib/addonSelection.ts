@@ -4,7 +4,7 @@ import type {
   CatalogFile,
   CatalogItem,
   WorldCatalog,
-} from '../data/catalogs/schema';
+} from '../data/catalogs/types';
 
 export type SelectionState = ReadonlySet<string>;
 export type CategoryCheckState = 'checked' | 'indeterminate' | 'unchecked';

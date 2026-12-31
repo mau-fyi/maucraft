@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAudio } from '../audio/AudioContext';
 import type { WorldConfig } from '../config/worlds';
-import { type WorldCatalog, countCatalogItems } from '../data/catalogs/schema';
+import { type WorldCatalog, countCatalogItems } from '../data/catalogs/types';
 
 export interface LecternBookDialogProps {
   world: WorldConfig;

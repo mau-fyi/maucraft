@@ -1,13 +1,18 @@
-import { useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { CartographyDialog } from '../components/CartographyDialog';
-import { ChestDialog } from '../components/ChestDialog';
 import { ChestStationBlock } from '../components/ChestStationBlock';
 import { LecternBookDialog } from '../components/LecternBookDialog';
 import { MinecraftTitlePlaque } from '../components/MinecraftTitlePlaque';
 import { WoodenSignboard } from '../components/WoodenSignboard';
 import { type DialogStationId, WORLDS_BY_ID, type WorldId } from '../config/worlds';
-import { getWorldCatalog } from '../data/catalogs';
+import { getCachedWorldCatalog, loadWorldCatalog } from '../data/catalogs/loader';
+import type { WorldCatalog } from '../data/catalogs/types';
 import { DEFAULT_COMPOSITE_LAYERS, SceneCanvas } from '../scene/SceneCanvas';
+
+const loadChestDialogModule = () =>
+  import('../components/ChestDialog').then((mod) => ({ default: mod.ChestDialog }));
+
+const LazyChestDialog = lazy(loadChestDialogModule);
 
 export interface WorldHubPageProps {
   worldId: WorldId;
@@ -16,9 +21,27 @@ export interface WorldHubPageProps {
 
 export function WorldHubPage({ worldId, onSceneReady }: WorldHubPageProps) {
   const world = WORLDS_BY_ID[worldId];
-  const catalog = getWorldCatalog(worldId);
+  const [catalog, setCatalog] = useState<WorldCatalog | null>(() => getCachedWorldCatalog(worldId));
   const [activeStation, setActiveStation] = useState<DialogStationId | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const cached = getCachedWorldCatalog(worldId);
+    setCatalog(cached);
+
+    if (!cached) {
+      void loadWorldCatalog(worldId).then((loaded) => {
+        if (!cancelled) {
+          setCatalog(loaded);
+        }
+      });
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [worldId]);
 
   function openStation(stationId: DialogStationId, triggerEl: HTMLButtonElement | null) {
     lastTriggerRef.current = triggerEl;
@@ -97,6 +120,10 @@ export function WorldHubPage({ worldId, onSceneReady }: WorldHubPageProps) {
                 <ChestStationBlock
                   label="Add Ons"
                   isDialogOpen={activeStation === 'loot-chest'}
+                  onBeforeOpen={() => {
+                    void loadChestDialogModule();
+                    void loadWorldCatalog(worldId);
+                  }}
                   onOpenDialog={(el) => openStation('loot-chest', el)}
                 />
               </div>
@@ -109,12 +136,14 @@ export function WorldHubPage({ worldId, onSceneReady }: WorldHubPageProps) {
         <CartographyDialog world={world} onClose={closeStation} />
       ) : null}
 
-      {activeStation === 'lectern' ? (
+      {activeStation === 'lectern' && catalog ? (
         <LecternBookDialog world={world} catalog={catalog} onClose={closeStation} />
       ) : null}
 
-      {activeStation === 'loot-chest' ? (
-        <ChestDialog world={world} catalog={catalog} onClose={closeStation} />
+      {activeStation === 'loot-chest' && catalog ? (
+        <Suspense fallback={null}>
+          <LazyChestDialog world={world} catalog={catalog} onClose={closeStation} />
+        </Suspense>
       ) : null}
     </main>
   );

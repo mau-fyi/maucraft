@@ -1,5 +1,5 @@
 import { strToU8, zipSync } from 'fflate';
-import type { CatalogFile } from '../data/catalogs/schema';
+import type { CatalogFile } from '../data/catalogs/types';
 import {
   type CatalogIndex,
   type SelectionState,

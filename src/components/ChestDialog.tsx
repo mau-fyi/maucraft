@@ -6,7 +6,7 @@ import type {
   CatalogCategory,
   CatalogItem,
   WorldCatalog,
-} from '../data/catalogs/schema';
+} from '../data/catalogs/types';
 import {
   type CatalogIndex,
   type CategoryCheckState,
